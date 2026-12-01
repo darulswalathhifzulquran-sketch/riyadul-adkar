@@ -51,6 +51,14 @@
                            "pdf":  ""
                        },
                        {
+                           "id":  "maashara",
+                           "name":  "മആശർ",
+                           "ar":  "مَعَاشِر",
+                           "en":  "Ma'ashara",
+                           "type":  "pdf",
+                           "pdf":  ""
+                       },
+                       {
                            "id":  "counter",
                            "name":  "കൗണ്ടർ",
                            "ar":  "العداد",
@@ -2024,6 +2032,18 @@
                       "pages":  [
 
                                 ]
+                  },
+                  {
+                      "id":  "maashara-1",
+                      "category":  "maashara",
+                      "title":  "Ma'ashara",
+                      "ar":  "مَعَاشِر",
+                      "en":  "Ma'ashara",
+                      "pdfAsset":  "assets/books/maashara.pdf",
+                      "pages":  [
+
+                                ],
+                      "flow":  false
                   },
                   {
                       "id":  "majlisunnoor-1",
