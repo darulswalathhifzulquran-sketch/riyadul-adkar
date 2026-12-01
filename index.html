@@ -132,7 +132,7 @@
     };
   </script>
   <script>
-    // Release d1c53f0: use the published hashed build and refresh only
+    // Release 20261201-maashara: use the published hashed build and refresh only
     // this app's catalog. Do not clear user preferences or other sites.
     (async function () {
       try {
@@ -170,7 +170,7 @@
         return originalFetch(input, init);
       };
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261123-UX2.js';
+      script.src = 'flutter_bootstrap-RIYAD20261201-MAASHARA-FIX.js';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
