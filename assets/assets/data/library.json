@@ -1649,8 +1649,19 @@
       "title": "Ma'ashara",
       "ar": "مَعَاشِر",
       "en": "Ma'ashara",
-      "pdfAsset": "assets/books/maashara.pdf",
-      "pages": [],
+      "pdfAsset": "",
+      "pages": [
+        {
+          "blocks": [
+            {
+              "t": "image",
+              "asset": "assets/web_books/maashara_pdf_exact_20261201.jpg",
+              "aspect": 0.7071,
+              "wf": 1
+            }
+          ]
+        }
+      ],
       "flow": false
     },
     {
