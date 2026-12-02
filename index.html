@@ -164,7 +164,18 @@
             input instanceof URL ? input.href : input.url, document.baseURI);
           if (requested.origin === catalogUrl.origin &&
               requested.pathname === catalogUrl.pathname) {
-            return originalFetch(input, Object.assign({}, init, {cache:'reload'}));
+            const fresh = new URL(catalogUrl.href);
+            fresh.searchParams.set('v','20261202-maashara-original-final');
+            return originalFetch(fresh.href, Object.assign({}, init, {cache:'no-store'}))
+              .then(async function(response) {
+                if (!response.ok) return response;
+                const data = await response.clone().json();
+                const item = data.items.find(x => x.id === 'maashara-1');
+                if (!item) return response;
+                item.pdfAsset = 'assets/books/maashara.pdf';
+                item.pages = [];
+                return new Response(JSON.stringify(data), {status:200, headers:{'Content-Type':'application/json'}});
+              });
           }
         } catch (_) {}
         return originalFetch(input, init);
