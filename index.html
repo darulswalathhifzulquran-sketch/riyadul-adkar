@@ -67,40 +67,26 @@
         const cx = source.getContext('2d', {willReadFrequently:true});
         cx.drawImage(img, 0, 0);
         const pixels = cx.getImageData(0,0,w,h).data;
-        // The main frame is a single large mint component. Detached Hizb
-        // decorations and verse medallions must not expand its bounds.
-        const step=3, gw=Math.ceil(w/step), gh=Math.ceil(h/step);
-        const mask=new Uint8Array(gw*gh), queue=new Int32Array(gw*gh);
-        for(let y=0;y<gh;y++) for(let x=0;x<gw;x++){
-          const k=((y*step)*w+x*step)*4;
-          const r=pixels[k],g=pixels[k+1],b=pixels[k+2];
-          if(g>r+13 && g>b+13 && g>140 && r>90 && b>90) mask[y*gw+x]=1;
+        // Identify frame edges by long vertical mint runs, not detached markers.
+        const step=3, cols=new Uint32Array(Math.ceil(w/step));
+        const mint=(x,y)=>{const k=(y*w+x)*4;return pixels[k+1]>pixels[k]+13 && pixels[k+1]>pixels[k+2]+13 && pixels[k+1]>140 && pixels[k]>90 && pixels[k+2]>90;};
+        for(let x=0;x<w;x+=step) for(let y=0;y<h;y+=step) if(mint(x,y)) cols[x/step]++;
+        let left=-1,right=-1;
+        for(let i=0;i<cols.length;i++) if(cols[i]>h/step*0.43){if(left<0)left=i;right=i;}
+        if(left<0 || (right-left)*step<w*0.20) return;
+        let minX=Math.max(0,left*step-Math.round(w*0.012)),maxX=Math.min(w-1,right*step+Math.round(w*0.012));
+        let minY=h,maxY=-1;
+        for(let y=0;y<h;y+=step) {
+          let hits=0;
+          for(let x=minX;x<=maxX;x+=step) if(mint(x,y)) hits++;
+          if(hits>(maxX-minX)/step*0.25){minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
         }
-        let best=null;
-        for(let i=0;i<mask.length;i++){
-          if(!mask[i]) continue;
-          let head=0,tail=1, left=gw,right=0,top=gh,bottom=0;
-          queue[0]=i;mask[i]=0;
-          while(head<tail){
-            const j=queue[head++],x=j%gw,y=Math.floor(j/gw);
-            left=Math.min(left,x);right=Math.max(right,x);
-            top=Math.min(top,y);bottom=Math.max(bottom,y);
-            if(x>0 && mask[j-1]){mask[j-1]=0;queue[tail++]=j-1;}
-            if(x+1<gw && mask[j+1]){mask[j+1]=0;queue[tail++]=j+1;}
-            if(y>0 && mask[j-gw]){mask[j-gw]=0;queue[tail++]=j-gw;}
-            if(y+1<gh && mask[j+gw]){mask[j+gw]=0;queue[tail++]=j+gw;}
-          }
-          if((right-left)*step<w*0.20 || (bottom-top)*step<h*0.16) continue;
-          if(!best || tail>best.count) best={left,right,top,bottom,count:tail};
-        }
-        if(!best || best.count<80) return;
-        const minX=best.left*step,minY=best.top*step;
-        const maxX=best.right*step,maxY=best.bottom*step;
+        if(maxY-minY<h*0.16) return;
         const panelW=maxX-minX, panelH=maxY-minY;
         // The original PDF prints Surah/Juz headings ABOVE the mint frame,
         // and the page number BELOW it. Preserve both original paper strips
         // instead of painting a second, inaccurate Flutter header/footer.
-        const px=Math.max(5,Math.round(panelW*0.025));
+        const px=Math.max(5,Math.round(panelW*0.006));
         const topPad=Math.max(10,Math.round(panelH*0.085));
         const bottomPad=Math.max(8,Math.round(panelH*0.070));
         const x0=Math.max(0,minX-px), y0=Math.max(0,minY-topPad);
@@ -110,6 +96,7 @@
         cropped.width=cw;cropped.height=ch;
         cropped.getContext('2d').drawImage(source,x0,y0,cw,ch,0,0,cw,ch);
         img.setAttribute('data-riyad-cropped','1');
+        img.style.objectFit='contain';
         img.src=cropped.toDataURL('image/png');
       } catch(e) {
         console.warn('Mushaf page crop unavailable; showing original',e);
@@ -205,7 +192,7 @@
         return originalFetch(input, init);
       };
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261202-ORIGINAL-BOOKS.js';
+      script.src = 'flutter_bootstrap-RIYAD20261202-ORIGINAL-BOOKS.js?v=quran-frame-2';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
