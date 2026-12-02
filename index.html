@@ -67,16 +67,35 @@
         const cx = source.getContext('2d', {willReadFrequently:true});
         cx.drawImage(img, 0, 0);
         const pixels = cx.getImageData(0,0,w,h).data;
-        let minX=w, minY=h, maxX=-1, maxY=-1, hits=0;
-        for (let y=0; y<h; y+=3) for(let x=0; x<w; x+=3) {
-          const k=(y*w+x)*4, r=pixels[k],g=pixels[k+1],b=pixels[k+2];
-          // The Mushaf's light mint border, unlike white paper and ink.
-          if(g>r+13 && g>b+13 && g>140 && r>90 && b>90) {
-            minX=Math.min(minX,x);maxX=Math.max(maxX,x);
-            minY=Math.min(minY,y);maxY=Math.max(maxY,y);hits++;
-          }
+        // The main frame is a single large mint component. Detached Hizb
+        // decorations and verse medallions must not expand its bounds.
+        const step=3, gw=Math.ceil(w/step), gh=Math.ceil(h/step);
+        const mask=new Uint8Array(gw*gh), queue=new Int32Array(gw*gh);
+        for(let y=0;y<gh;y++) for(let x=0;x<gw;x++){
+          const k=((y*step)*w+x*step)*4;
+          const r=pixels[k],g=pixels[k+1],b=pixels[k+2];
+          if(g>r+13 && g>b+13 && g>140 && r>90 && b>90) mask[y*gw+x]=1;
         }
-        if(hits<80 || maxX-minX<w*0.20 || maxY-minY<h*0.16) return;
+        let best=null;
+        for(let i=0;i<mask.length;i++){
+          if(!mask[i]) continue;
+          let head=0,tail=1, left=gw,right=0,top=gh,bottom=0;
+          queue[0]=i;mask[i]=0;
+          while(head<tail){
+            const j=queue[head++],x=j%gw,y=Math.floor(j/gw);
+            left=Math.min(left,x);right=Math.max(right,x);
+            top=Math.min(top,y);bottom=Math.max(bottom,y);
+            if(x>0 && mask[j-1]){mask[j-1]=0;queue[tail++]=j-1;}
+            if(x+1<gw && mask[j+1]){mask[j+1]=0;queue[tail++]=j+1;}
+            if(y>0 && mask[j-gw]){mask[j-gw]=0;queue[tail++]=j-gw;}
+            if(y+1<gh && mask[j+gw]){mask[j+gw]=0;queue[tail++]=j+gw;}
+          }
+          if((right-left)*step<w*0.20 || (bottom-top)*step<h*0.16) continue;
+          if(!best || tail>best.count) best={left,right,top,bottom,count:tail};
+        }
+        if(!best || best.count<80) return;
+        const minX=best.left*step,minY=best.top*step;
+        const maxX=best.right*step,maxY=best.bottom*step;
         const panelW=maxX-minX, panelH=maxY-minY;
         // The original PDF prints Surah/Juz headings ABOVE the mint frame,
         // and the page number BELOW it. Preserve both original paper strips
@@ -91,7 +110,7 @@
         cropped.width=cw;cropped.height=ch;
         cropped.getContext('2d').drawImage(source,x0,y0,cw,ch,0,0,cw,ch);
         img.setAttribute('data-riyad-cropped','1');
-        img.src=cropped.toDataURL('image/jpeg',0.94);
+        img.src=cropped.toDataURL('image/png');
       } catch(e) {
         console.warn('Mushaf page crop unavailable; showing original',e);
       }
