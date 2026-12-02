@@ -1283,7 +1283,7 @@
       "title": "Nariyyath Swalath",
       "ar": "الصلاة النارية",
       "en": "",
-      "pdfAsset": "assets/books/swalathu_nariyath.pdf",
+      "pdfAsset": "assets/books/swalathu nnariyah.pdf",
       "pages": [],
       "flow": false
     },
@@ -1662,6 +1662,15 @@
       "pdfAsset": "assets/books/majlisunnoor.pdf",
       "pages": [],
       "flow": false
+    },
+    {
+      "id": "ratib-haddad",
+      "category": "ratib",
+      "title": "Haddad Ratib",
+      "ar": "راتب الحداد",
+      "en": "Haddad Ratib",
+      "pdfAsset": "assets/books/hadhaad.pdf",
+      "pages": []
     }
   ]
 }

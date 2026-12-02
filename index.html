@@ -169,7 +169,7 @@
           if (requested.origin === catalogUrl.origin &&
               requested.pathname === catalogUrl.pathname) {
             const fresh = new URL(catalogUrl.href);
-            fresh.searchParams.set('v','20261202-maashara-installed-fix');
+            fresh.searchParams.set('v','20261202-original-books');
             return originalFetch(fresh.href, Object.assign({}, init, {cache:'no-store'}))
               .then(async function(response) {
                 if (!response.ok) return response;
@@ -186,7 +186,7 @@
         return originalFetch(input, init);
       };
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261201-MAASHARA-FIX.js';
+      script.src = 'flutter_bootstrap-RIYAD20261202-ORIGINAL-BOOKS.js';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
