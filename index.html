@@ -162,31 +162,6 @@
         try {
           const requested = new URL(typeof input === 'string' ? input :
             input instanceof URL ? input.href : input.url, document.baseURI);
-          // Ma'ashara only: crop the decorative outer frame, preserving the
-          // original Arabic pixels and inner frame. Keep the original PDF intact.
-          if (requested.origin === catalogUrl.origin &&
-              requested.pathname.endsWith('/web_books/maashara_pdf_exact_20261201.jpg')) {
-            return originalFetch(input, Object.assign({}, init, {cache:'reload'}))
-              .then(async function(response) {
-                if (!response.ok) return response;
-                try {
-                  const bitmap = await createImageBitmap(await response.clone().blob());
-                  const w = bitmap.width, h = bitmap.height;
-                  const x = Math.round(w * 0.075), y = Math.round(h * 0.062);
-                  const right = Math.round(w * 0.925), bottom = Math.round(h * 0.918);
-                  const canvas = document.createElement('canvas');
-                  canvas.width = right - x; canvas.height = bottom - y;
-                  canvas.getContext('2d').drawImage(bitmap, x, y, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
-                  bitmap.close();
-                  const cropped = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-                  if (!cropped) return response;
-                  return new Response(cropped, {status:200, headers:{'Content-Type':'image/png'}});
-                } catch (error) {
-                  console.warn('Maashara frame crop unavailable', error);
-                  return response;
-                }
-              });
-          }
           if (requested.origin === catalogUrl.origin &&
               requested.pathname === catalogUrl.pathname) {
             return originalFetch(input, Object.assign({}, init, {cache:'reload'}));
