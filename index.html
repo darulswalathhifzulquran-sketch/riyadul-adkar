@@ -163,15 +163,20 @@
           const requested = new URL(typeof input === 'string' ? input :
             input instanceof URL ? input.href : input.url, document.baseURI);
           if (requested.origin === catalogUrl.origin &&
+              requested.pathname.endsWith('/web_books/maashara_page_0001.jpg')) {
+            return originalFetch(new URL('assets/assets/web_books/maashara_pdf_exact_20261201.jpg?v=original', document.baseURI).href, Object.assign({}, init, {cache:'no-store'}));
+          }
+          if (requested.origin === catalogUrl.origin &&
               requested.pathname === catalogUrl.pathname) {
             const fresh = new URL(catalogUrl.href);
-            fresh.searchParams.set('v','20261202-maashara-original-final');
+            fresh.searchParams.set('v','20261202-maashara-installed-fix');
             return originalFetch(fresh.href, Object.assign({}, init, {cache:'no-store'}))
               .then(async function(response) {
                 if (!response.ok) return response;
                 const data = await response.clone().json();
-                const item = data.items.find(x => x.id === 'maashara-1');
+                const item = data.items.find(x => x.id === 'maashara-1' || x.id === 'maashara');
                 if (!item) return response;
+                item.id = 'maashara';
                 item.pdfAsset = 'assets/books/maashara.pdf';
                 item.pages = [];
                 return new Response(JSON.stringify(data), {status:200, headers:{'Content-Type':'application/json'}});
