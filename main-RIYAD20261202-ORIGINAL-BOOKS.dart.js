@@ -45694,12 +45694,14 @@ c=-1
 b=i
 a=-1
 a0=0
+var riyadCols=new Uint32Array(Math.ceil(j/4)),riyadFrame=false;
 for(a1=0;a1<i;a1+=4)for(a2=0;a2<j;a2+=4){a3=(a1*j+a2)*4
 a4=J.dp(k,a3)
 a5=J.dp(k,a3+1)
 a6=J.dp(k,a3+2)
 a7=a5>a4+13&&a5>a6+13&&a5>140&&a4>90&&a6>90
 if(a7){++a0
+riyadCols[a2/4]++;
 if(a2<d)d=a2
 if(a2>c)c=a2
 if(a1<b)b=a1
@@ -45707,9 +45709,13 @@ if(a1>a)a=a1}if(a4>=230&&a5>=230&&a6>=230)continue
 if(a2<h)h=a2
 if(a2>g)g=a2
 if(a1<f)f=a1
-if(a1>e)e=a1}a8=c-d
+if(a1>e)e=a1}if(c1>2){
+var riyadLeft=-1,riyadRight=-1;
+for(var ri=0;ri<riyadCols.length;ri++){if(riyadCols[ri]>i/4*0.43){if(riyadLeft<0)riyadLeft=ri;riyadRight=ri;}}
+if(riyadLeft>=0&&(riyadRight-riyadLeft)*4>j*0.35){d=Math.max(0,riyadLeft*4-Math.round(j*0.009));c=Math.min(j-1,riyadRight*4+Math.round(j*0.009));riyadFrame=true;}
+}a8=c-d
 a9=a-b
-if(a0>=80&&a8>=j*0.2&&a9>=i*0.16){b0=B.f.aM(B.c.aG(a8*0.045),10,90)
+if(a0>=80&&a8>=j*0.2&&a9>=i*0.16){b0=riyadFrame?Math.max(2,Math.round(j*0.004)):B.f.aM(B.c.aG(a8*0.045),10,90)
 b1=B.f.aM(B.c.aG(a9*0.095),20,150)
 b2=B.f.aM(B.c.aG(a9*0.085),20,150)
 m=new A.o(B.c.aM(d-b0,0,j),B.c.aM(b-b1,0,i),B.c.aM(c+b0+4,0,j),B.c.aM(a+b2+4,0,i))}else if(g-h>=j*0.15&&e-f>=i*0.15){b3=B.f.aM(B.c.aG(j*0.022),10,60)
