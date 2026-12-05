@@ -197,67 +197,91 @@
       let homeArtworkPromise;
       async function composeHomeArtwork(response) {
         const original = await createImageBitmap(await response.clone().blob());
-        const icons = new Image();
-        icons.src = 'data:image/webp;base64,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';
-        await icons.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = original.width; canvas.height = original.height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(original, 0, 0);
-        original.close();
-        ctx.save();
-        ctx.scale(canvas.width / 1024, canvas.height / 1536);
-        // Uniform compact cards, all centered on the existing navigation targets.
-        const preserved = document.createElement('canvas');
-        preserved.width=canvas.width; preserved.height=canvas.height;
-        preserved.getContext('2d').drawImage(canvas,0,0);
-        const sx=canvas.width/1024, sy=canvas.height/1536;
-        const navy=ctx.createLinearGradient(0,489,1024,1320);
-        navy.addColorStop(0,'#102e48'); navy.addColorStop(1,'#061d36');
-        // Clear the old frames as a single panel so no double borders remain.
-        ctx.fillStyle=navy;
-        ctx.fillRect(35,489,954,834);
-        const names=['Quran','Dikr','Swalath','Dua','Moulid','Malappatt','Baith','Raatheeb','Majlisunoor','Other','Search','Counter'];
-        const vector = {
-          0:'<rect x="19" y="12" width="90" height="83" rx="5" fill="#34383d" stroke="#b9c1c8" stroke-width="2"/><path d="M25 19h78v68H25z" fill="#171b20"/><path d="M41 70V46l23-17 23 17v24z" fill="#e7e9ea"/><path d="M48 65V47h7v18m4 0V51q12-19 24 0v14z" fill="#272c31"/><path d="M10 98h108l-7 9H17z" fill="#4f565e" stroke="#acb5be" stroke-width="2"/>',
-          1:'<g fill="#34383d" stroke="#a8b2bc" stroke-width="1.4">'+Array.from({length:30},(_,j)=>{const a=j*Math.PI*2/30;return '<circle cx="'+(60+34*Math.cos(a)+15*Math.sin(a)).toFixed(2)+'" cy="'+(68+44*Math.sin(a)).toFixed(2)+'" r="4.4"/>';}).join('')+'<path d="M91 36l19-20" stroke="#a8b2bc" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="15" r="5.2" fill="#34383d" stroke="#b9c1c8" stroke-width="1.5"/></g>',
-          2:'<g fill="#2d333a" stroke="#a9b2bd" stroke-width="1.5" stroke-linejoin="round"><path d="M12 111V43h19v68zM10 37h23v10H10zM15 34V23q6-14 12 0v11zM18 15V7h6v8z"/><path d="M35 111V81h78v30zM40 81V69c0-16 16-24 35-38 19 14 35 22 35 38v12z"/><path d="M75 31V19m-6 0q6 8 12 0" fill="none" stroke-width="2.5"/></g><g fill="#e8edf0"><circle cx="60" cy="96" r="4"/><circle cx="75" cy="87" r="4"/><circle cx="90" cy="96" r="4"/></g>',
-          3:'<g fill="#333940" stroke="#a6b0ba" stroke-width="1.4" stroke-linejoin="round"><path d="M18 91C12 81 10 70 7 57q-2-7 4-9 6-2 10 10l4 9-3-36q0-8 6-8 6 0 7 8l4 24V21q0-8 6-8 6 0 6 8l1 35 4-28q1-7 7-5 5 2 4 9l-3 39q-1 13-12 24z"/><path d="M18 95l35 5-2 12-34-4z" fill="#777f87"/><g transform="translate(128 0) scale(-1 1)"><path d="M18 91C12 81 10 70 7 57q-2-7 4-9 6-2 10 10l4 9-3-36q0-8 6-8 6 0 7 8l4 24V21q0-8 6-8 6 0 6 8l1 35 4-28q1-7 7-5 5 2 4 9l-3 39q-1 13-12 24z"/><path d="M18 95l35 5-2 12-34-4z" fill="#777f87"/></g></g>',
-          4:'<g stroke="#b1bac3" stroke-width="1.6" stroke-linejoin="round"><path d="M10 40l22-20 84 85H94L12 52z" fill="#252b31"/><path d="M118 40L96 20 12 105h22l82-53z" fill="#30363d"/><path d="M17 36l22-22 25 23 25-23 22 22-47 35z" fill="#777e86" stroke="#e4e8eb" stroke-width="3"/><path d="M64 38v32" stroke="#e4e8eb" stroke-width="2.5"/></g>',
-          6:'<path d="M64 7l22 22h33v32l-23 23v34H64L42 96H9V64l23-22V9h32z" transform="rotate(22.5 64 64)" fill="#30363d" stroke="#aab4bd" stroke-width="2"/><path d="M64 37l8 9h12v12l9 8-9 8v12H72l-8 9-8-9H44V74l-9-8 9-8V46h12z" fill="#77818b" stroke="#dce1e5" stroke-width="3"/>',
-          8:'<g stroke="#aeb8c2" stroke-width="2"><path d="M52 23v-8a12 12 0 0 1 24 0v8" fill="none" stroke-width="7"/><path d="M37 24h54v9H37z" fill="#333940"/><path d="M43 33h42l8 13q9 8 9 22v31H26V68q0-14 9-22z" fill="#2d333a"/><path d="M46 44h36q10 12 10 24v23H36V68q0-12 10-24z" fill="#b8c2cb" fill-opacity=".15"/><path d="M64 53q18 23 7 31-7 6-14 0-11-8 7-31z" fill="#c2cad1"/><rect x="22" y="99" width="84" height="17" rx="8" fill="#414851"/></g>',
-          11:'<rect x="5" y="37" width="118" height="54" rx="9" fill="#333940" stroke="#a9b2bb" stroke-width="2"/>'+[2,1,5,9].map((n,i)=>'<rect x="'+(12+i*27)+'" y="44" width="23" height="40" rx="3" fill="#161a20"/><text x="'+(23.5+i*27)+'" y="74" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="bold" fill="#f2f3f4">'+n+'</text>').join('')
-        };
-        const loadSvg=async body=>{
-          const img=new Image();
-          img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 128 128">'+body+'</svg>');
-          await img.decode(); return img;
-        };
-        const imgs={};
-        await Promise.all(Object.keys(vector).map(async k=>{imgs[k]=await loadSvg(vector[k]);}));
-        ctx.imageSmoothingEnabled=true;
-        ctx.imageSmoothingQuality='high';
+        const sheetResponse = await originalHomeFetch(new URL('assets/assets/images/riyad_reference_icons_v2.webp?v=20261205',document.baseURI).href, {cache:'no-store'});
+        if (!sheetResponse.ok) throw Error('Reference icon artwork unavailable');
+        const icons = await createImageBitmap(await sheetResponse.blob());
+        if(icons.width!==640 || icons.height!==320) throw Error('Unexpected reference sheet dimensions');
+        const canvas=document.createElement('canvas');
+        canvas.width=original.width; canvas.height=original.height;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(original,0,0);
+        const sx=canvas.width/1024,sy=canvas.height/1536;
+        // Remove only the old individual card and label artwork. Interpolate
+        // the adjacent original background locally; no opaque panel behind the grid.
+        const old=ctx.getImageData(0,0,canvas.width,canvas.height);
+        const fresh=ctx.createImageData(canvas.width,canvas.height);
+        fresh.data.set(old.data);
+        const W=canvas.width,H=canvas.height,p=old.data,q=fresh.data;
         for(let t=0;t<12;t++){
           const col=t%4,row=Math.floor(t/4);
-          const cx=156+col*238, y=521+row*279, size=160, x=cx-size/2;
+          const left=Math.round((40+col*238)*sx),right=Math.round((272+col*238)*sx);
+          const top=Math.round((500+row*279)*sy),bottom=Math.round((771+row*279)*sy);
+          const l=Math.max(0,left-2),r=Math.min(W-1,right+2);
+          for(let y=top;y<bottom&&y<H;y++){
+            const li=(y*W+l)*4,ri=(y*W+r)*4;
+            for(let x=left;x<right&&x<W;x++){
+              const u=(x-left)/(right-left);
+              const f=Math.min(1,(x-left)/Math.max(1,7*sx),(right-x)/Math.max(1,7*sx),
+                (y-top)/Math.max(1,6*sy),(bottom-y)/Math.max(1,6*sy));
+              const j=(y*W+x)*4;
+              for(let k=0;k<3;k++) q[j+k]=Math.round(p[j+k]*(1-f)+(p[li+k]*(1-u)+p[ri+k]*u)*f);
+            }
+          }
+        }
+        ctx.putImageData(fresh,0,0);
+        ctx.save();ctx.scale(sx,sy);
+        ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+        const names=['Quran','Dikr','Swalath','Dua','Moulid','Malappatt','Baith','Raatheeb','Majlisunoor','Other','Search','Counter'];
+        const refs={0:0,1:1,2:2,3:3,4:4,7:5,8:6,11:7};
+        function transparentIcon(i){
+          const n=160,cut=document.createElement('canvas');cut.width=cut.height=n;
+          const cc=cut.getContext('2d',{willReadFrequently:true});
+          cc.drawImage(icons,(i%4)*n,Math.floor(i/4)*n,n,n,0,0,n,n);
+          const d=cc.getImageData(0,0,n,n),p=d.data;
+          const seen=new Uint8Array(n*n),queue=[];
+          const light=j=>Math.min(p[j*4],p[j*4+1],p[j*4+2]);
+          function visit(j){
+            if(j<0||j>=n*n||seen[j]||light(j)<195)return;
+            seen[j]=1;queue.push(j);
+          }
+          for(let k=0;k<n;k++){visit(k);visit((n-1)*n+k);visit(k*n);visit(k*n+n-1);}
+          for(let k=0;k<queue.length;k++){
+            const j=queue[k],x=j%n;
+            if(x>0)visit(j-1);if(x<n-1)visit(j+1);visit(j-n);visit(j+n);
+          }
+          for(let j=0;j<n*n;j++){
+            const v=light(j),a=j*4;
+            // Open book/stand gaps, bead loop and lantern glass should be clear.
+            if(seen[j]||((i===0||i===1||i===6)&&v>222))p[a+3]=0;
+            else if(v>150 && ((j%n>0&&seen[j-1])||(j%n<n-1&&seen[j+1])||seen[j-n]||seen[j+n])){
+              const alpha=Math.max(0,Math.min(1,(255-v)/105));
+              p[a+3]=Math.round(255*alpha);
+              if(alpha>0)for(let k=0;k<3;k++)p[a+k]=Math.max(0,Math.min(255,Math.round((p[a+k]-255*(1-alpha))/alpha)));
+            }
+          }
+          cc.putImageData(d,0,0);return cut;
+        }
+        const cutIcons=Array.from({length:8},(_,i)=>transparentIcon(i));
+        for(let t=0;t<12;t++){
+          const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=521+row*279,size=160,x=cx-size/2;
           const bg=ctx.createLinearGradient(x,y,x+size,y+size);
-          bg.addColorStop(0,'#25465e');bg.addColorStop(1,'#0a263d');
-          ctx.fillStyle=bg;
-          ctx.beginPath();ctx.roundRect(x,y,size,size,24);ctx.fill();
+          bg.addColorStop(0,'#2d5069');bg.addColorStop(1,'#15334b');
+          ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x,y,size,size,24);ctx.fill();
           ctx.strokeStyle='#d9b36d';ctx.lineWidth=2;ctx.stroke();
-          if(imgs[t]){
-            ctx.drawImage(imgs[t],cx-59,y+21,118,118);
+          if(Object.prototype.hasOwnProperty.call(refs,t)){
+            ctx.drawImage(cutIcons[refs[t]],cx-67,y+13,134,134);
           }else{
-            const ox=54+col*238,oy=510+row*279;
-            // Keep the original four full-color illustrations; crop off the old frame.
+            // The former Raatheeb illustration is retained in Baith (swap).
+            const source=t===6?7:t;
+            const ox=54+(source%4)*238,oy=510+Math.floor(source/4)*279;
             ctx.save();ctx.beginPath();ctx.roundRect(x+5,y+5,size-10,size-10,19);ctx.clip();
-            ctx.drawImage(preserved,(ox+14)*sx,(oy+14)*sy,177*sx,172*sy,x+5,y+5,size-10,size-10);
+            ctx.drawImage(original,(ox+14)*sx,(oy+14)*sy,177*sx,172*sy,x+5,y+5,size-10,size-10);
             ctx.restore();
           }
           ctx.font='31px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffe5ae';
           ctx.fillText(names[t],cx,y+193);
         }
-        ctx.restore();
+        ctx.restore();original.close();icons.close();
         return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Canvas encoding failed')),'image/png'));
       }
       window.fetch = async function(input, init) {
