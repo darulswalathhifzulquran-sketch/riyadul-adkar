@@ -232,7 +232,7 @@
           const yy=y/sy,v=smooth((yy-470)/940);
           for(let x=0;x<W;x++){
             const xx=x/sx,j=Math.min(7,Math.floor(xx/128)),u=smooth((xx-xs[j])/128);
-            const a=smooth(Math.min(xx/34,(1024-xx)/34,(yy-470)/35,(1410-yy)/40));
+            const a=smooth(Math.min(xx/24,(1024-xx)/24,(yy-470)/16,(1410-yy)/16));
             const n=(y*W+x)*4;
             for(let k=0;k<3;k++){
               const t=top[j][k]*(1-u)+top[j+1][k]*u;
@@ -290,14 +290,27 @@
             ctx.drawImage(icon,cx-w/2,y+(size-h)/2,w,h);
           }else if(Object.prototype.hasOwnProperty.call(refs,t)){
             ctx.drawImage(cutIcons[refs[t]],cx-59,y+11,118,118);
-          }else{
-            // The former Raatheeb illustration is retained in Baith (swap).
-            const source=t===6?7:t;
-            const ox=54+(source%4)*238,oy=510+Math.floor(source/4)*279;
-            ctx.save();ctx.beginPath();ctx.roundRect(x+5,y+5,size-10,size-10,19);ctx.clip();
-            ctx.filter=(t===9||t===10)?'grayscale(1)':'none';
-            ctx.drawImage(original,(ox+14)*sx,(oy+14)*sy,177*sx,172*sy,x+5,y+5,size-10,size-10);
-            ctx.filter='none';
+          }else if(t===9||t===10){
+            // Draw only the monochrome symbol; never copy the old card background.
+            ctx.save();
+            ctx.translate(cx,y+70);
+            ctx.strokeStyle='#101619';ctx.fillStyle='#101619';
+            ctx.lineWidth=7;ctx.lineJoin='round';ctx.lineCap='round';
+            if(t===10){
+              ctx.beginPath();ctx.arc(-12,-12,33,0,Math.PI*2);ctx.stroke();
+              ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(13,13);ctx.lineTo(48,48);ctx.stroke();
+              ctx.strokeStyle='#a4b1b8';ctx.lineWidth=2;
+              ctx.beginPath();ctx.arc(-12,-12,38,0,Math.PI*2);ctx.stroke();
+            }else{
+              ctx.beginPath();ctx.moveTo(-39,48);ctx.lineTo(-39,-8);
+              ctx.bezierCurveTo(-39,-31,-12,-40,0,-53);
+              ctx.bezierCurveTo(12,-40,39,-31,39,-8);
+              ctx.lineTo(39,48);ctx.closePath();ctx.stroke();
+              ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-27,46);ctx.lineTo(-27,-7);
+              ctx.quadraticCurveTo(-27,-25,0,-39);ctx.quadraticCurveTo(27,-25,27,-7);
+              ctx.lineTo(27,46);ctx.stroke();
+              ctx.beginPath();ctx.moveTo(-45,48);ctx.lineTo(45,48);ctx.stroke();
+            }
             ctx.restore();
           }
           ctx.font='31px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffe5ae';
