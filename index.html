@@ -212,30 +212,32 @@
         const fresh=ctx.createImageData(canvas.width,canvas.height);
         fresh.data.set(old.data);
         const W=canvas.width,H=canvas.height,p=old.data,q=fresh.data;
-        const gx=[37,277,515,753,993],gy=[];
-        for(let y=478;y<=1342;y+=24)gy.push(y);
-        const samples=gy.map(y=>gx.map(x=>{
-          const bins=[[],[],[]];
-          for(let dy=-14;dy<=14;dy+=4)for(let dx=-3;dx<=3;dx+=3){
+        // Continue the upper navy artwork across the entire folder area.
+        // Sample clean horizontal bands above and below the grid, retaining the decorative outer edges.
+        const topY=455,bottomY=1450;
+        function band(x,y){
+          const values=[[],[],[]];
+          for(let dy=-8;dy<=8;dy+=2)for(let dx=-5;dx<=5;dx+=2){
             const xx=Math.max(0,Math.min(W-1,Math.round((x+dx)*sx)));
             const yy=Math.max(0,Math.min(H-1,Math.round((y+dy)*sy)));
             const i=(yy*W+xx)*4;
-            if(p[i]<70&&p[i+1]<100&&p[i+2]<135)for(let k=0;k<3;k++)bins[k].push(p[i+k]);
+            if(p[i]<45&&p[i+1]<80&&p[i+2]<125)for(let k=0;k<3;k++)values[k].push(p[i+k]);
           }
-          return bins.map((v,k)=>v.length?v.sort((a,b)=>a-b)[Math.floor(v.length/2)]:[8,31,54][k]);
-        }));
-        const smooth=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
-        for(let y=Math.round(487*sy);y<Math.min(H,Math.round(1335*sy));y++){
-          const yy=y/sy,yi=Math.max(0,Math.min(gy.length-2,Math.floor((yy-478)/24))),v=smooth((yy-gy[yi])/24);
-          for(let x=Math.round(28*sx);x<Math.min(W,Math.round(999*sx));x++){
-            const xx=x/sx;let xi=0;while(xi<gx.length-2&&xx>gx[xi+1])xi++;
-            const u=smooth((xx-gx[xi])/(gx[xi+1]-gx[xi]));
-            const a=smooth(Math.min((xx-28)/28,(999-xx)/28,(yy-487)/16,(1335-yy)/16));
+          return values.map((v,k)=>v.length?v.sort((a,b)=>a-b)[Math.floor(v.length/2)]:[6,30,55][k]);
+        }
+        const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+        const xs=[0,128,256,384,512,640,768,896,1024];
+        const top=xs.map(x=>band(x,topY)),bottom=xs.map(x=>band(x,bottomY));
+        for(let y=Math.round(470*sy);y<Math.min(H,Math.round(1410*sy));y++){
+          const yy=y/sy,v=smooth((yy-470)/940);
+          for(let x=0;x<W;x++){
+            const xx=x/sx,j=Math.min(7,Math.floor(xx/128)),u=smooth((xx-xs[j])/128);
+            const a=smooth(Math.min(xx/34,(1024-xx)/34,(yy-470)/35,(1410-yy)/40));
             const n=(y*W+x)*4;
             for(let k=0;k<3;k++){
-              const top=samples[yi][xi][k]*(1-u)+samples[yi][xi+1][k]*u;
-              const bottom=samples[yi+1][xi][k]*(1-u)+samples[yi+1][xi+1][k]*u;
-              q[n+k]=Math.round(p[n+k]*(1-a)+(top*(1-v)+bottom*v)*a);
+              const t=top[j][k]*(1-u)+top[j+1][k]*u;
+              const b=bottom[j][k]*(1-u)+bottom[j+1][k]*u;
+              q[n+k]=Math.round(p[n+k]*(1-a)+(t*(1-v)+b*v)*a);
             }
           }
         }
@@ -273,13 +275,20 @@
           cc.putImageData(d,0,0);return cut;
         }
         const cutIcons=Array.from({length:8},(_,i)=>transparentIcon(i));
+        const loadIcon=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='data:image/png;base64,'+src;});
+        const [bookIcon,lanternIcon]=await Promise.all([loadIcon('iVBORw0KGgoAAAANSUhEUgAAADkAAAAoAQMAAAB+XMD4AAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAABzSURBVHja3ca9DYJQGADA40EMHUQ7GymcA91M4hZu40/lFhTEUFpYYKJ+Nk7hVeezi4jYdMkeJ5JoPLckBiPSw7trjBIOkHAHc0rWkp8/i0WvlA/UuVJfUGvKmUKqXjfL1YSqv+YTGS1nkF96iDi2WUT3BU0PIji75IsbAAAAAElFTkSuQmCC'),loadIcon('iVBORw0KGgoAAAANSUhEUgAAABwAAABLAQMAAABZSHWYAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAACiSURBVHjabZBBCsJADEVfv120ICiewCP0CD2KR/AIc7S5iQOCuMxCsIo2Lmaw0ppFSPj5n0dwcxMWEJeIaEEAwkHs+rziD7ciTO0OxZsiOBvTmxt6MaIBR1aOQ3akssZvSp+nfVEjswrQkdyOqrKjgbMPSxZAPBdURYh/jmetpySPEHTiumCJ0P0wT+AAJDBtATVUqEZoxRoROmoODvnZLXwAt048e97B7AQAAAAASUVORK5CYII=')]);
         for(let t=0;t<12;t++){
           const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=531+row*279,size=140,x=cx-size/2;
           const bg=ctx.createLinearGradient(x,y,x+size,y+size);
           bg.addColorStop(0,'#2d5069');bg.addColorStop(1,'#15334b');
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x,y,size,size,24);ctx.fill();
           ctx.strokeStyle='#d9b36d';ctx.lineWidth=2;ctx.stroke();
-          if(Object.prototype.hasOwnProperty.call(refs,t)){
+          if(t===5||t===6){
+            const icon=t===5?lanternIcon:bookIcon;
+            const scale=Math.min(110/icon.width,110/icon.height);
+            const w=icon.width*scale,h=icon.height*scale;
+            ctx.drawImage(icon,cx-w/2,y+(size-h)/2,w,h);
+          }else if(Object.prototype.hasOwnProperty.call(refs,t)){
             ctx.drawImage(cutIcons[refs[t]],cx-59,y+11,118,118);
           }else{
             // The former Raatheeb illustration is retained in Baith (swap).
