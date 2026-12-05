@@ -46911,7 +46911,7 @@ a2.push(d.V0(c,126,"More options",j,o,92,921,26))
 for(b=0;b<12;++b){i=B.f.bY(b,4)
 g=B.f.f3(b,4)
 a2.push(d.V0(new A.af2(d,b),210,"Open "+B.pE[b].b,j,o,164,74+i*238,522+g*279))}i=28*o
-g=j.$1(1339)
+g=r?Math.max(j.$1(1339),a1-Math.max(84,190*o)):j.$1(1339)
 e=A.e4(15*o)
 d=7*o
 c=2*o
