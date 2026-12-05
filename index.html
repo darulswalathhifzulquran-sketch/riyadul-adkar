@@ -206,25 +206,36 @@
         const ctx=canvas.getContext('2d',{willReadFrequently:true});
         ctx.drawImage(original,0,0);
         const sx=canvas.width/1024,sy=canvas.height/1536;
-        // Remove only the old individual card and label artwork. Interpolate
-        // the adjacent original background locally; no opaque panel behind the grid.
+        // Rebuild the background from clean gaps between the original cards.
+        // A smooth local field avoids the rectangular panel and horizontal streaks.
         const old=ctx.getImageData(0,0,canvas.width,canvas.height);
         const fresh=ctx.createImageData(canvas.width,canvas.height);
         fresh.data.set(old.data);
         const W=canvas.width,H=canvas.height,p=old.data,q=fresh.data;
-        for(let t=0;t<12;t++){
-          const col=t%4,row=Math.floor(t/4);
-          const left=Math.round((40+col*238)*sx),right=Math.round((272+col*238)*sx);
-          const top=Math.round((500+row*279)*sy),bottom=Math.round((771+row*279)*sy);
-          const l=Math.max(0,left-2),r=Math.min(W-1,right+2);
-          for(let y=top;y<bottom&&y<H;y++){
-            const li=(y*W+l)*4,ri=(y*W+r)*4;
-            for(let x=left;x<right&&x<W;x++){
-              const u=(x-left)/(right-left);
-              const f=Math.min(1,(x-left)/Math.max(1,7*sx),(right-x)/Math.max(1,7*sx),
-                (y-top)/Math.max(1,6*sy),(bottom-y)/Math.max(1,6*sy));
-              const j=(y*W+x)*4;
-              for(let k=0;k<3;k++) q[j+k]=Math.round(p[j+k]*(1-f)+(p[li+k]*(1-u)+p[ri+k]*u)*f);
+        const gx=[37,277,515,753,993],gy=[];
+        for(let y=478;y<=1342;y+=24)gy.push(y);
+        const samples=gy.map(y=>gx.map(x=>{
+          const bins=[[],[],[]];
+          for(let dy=-14;dy<=14;dy+=4)for(let dx=-3;dx<=3;dx+=3){
+            const xx=Math.max(0,Math.min(W-1,Math.round((x+dx)*sx)));
+            const yy=Math.max(0,Math.min(H-1,Math.round((y+dy)*sy)));
+            const i=(yy*W+xx)*4;
+            if(p[i]<70&&p[i+1]<100&&p[i+2]<135)for(let k=0;k<3;k++)bins[k].push(p[i+k]);
+          }
+          return bins.map((v,k)=>v.length?v.sort((a,b)=>a-b)[Math.floor(v.length/2)]:[8,31,54][k]);
+        }));
+        const smooth=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+        for(let y=Math.round(487*sy);y<Math.min(H,Math.round(1335*sy));y++){
+          const yy=y/sy,yi=Math.max(0,Math.min(gy.length-2,Math.floor((yy-478)/24))),v=smooth((yy-gy[yi])/24);
+          for(let x=Math.round(28*sx);x<Math.min(W,Math.round(999*sx));x++){
+            const xx=x/sx;let xi=0;while(xi<gx.length-2&&xx>gx[xi+1])xi++;
+            const u=smooth((xx-gx[xi])/(gx[xi+1]-gx[xi]));
+            const a=smooth(Math.min((xx-28)/28,(999-xx)/28,(yy-487)/16,(1335-yy)/16));
+            const n=(y*W+x)*4;
+            for(let k=0;k<3;k++){
+              const top=samples[yi][xi][k]*(1-u)+samples[yi][xi+1][k]*u;
+              const bottom=samples[yi+1][xi][k]*(1-u)+samples[yi+1][xi+1][k]*u;
+              q[n+k]=Math.round(p[n+k]*(1-a)+(top*(1-v)+bottom*v)*a);
             }
           }
         }
@@ -263,23 +274,25 @@
         }
         const cutIcons=Array.from({length:8},(_,i)=>transparentIcon(i));
         for(let t=0;t<12;t++){
-          const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=521+row*279,size=160,x=cx-size/2;
+          const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=531+row*279,size=140,x=cx-size/2;
           const bg=ctx.createLinearGradient(x,y,x+size,y+size);
           bg.addColorStop(0,'#2d5069');bg.addColorStop(1,'#15334b');
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x,y,size,size,24);ctx.fill();
           ctx.strokeStyle='#d9b36d';ctx.lineWidth=2;ctx.stroke();
           if(Object.prototype.hasOwnProperty.call(refs,t)){
-            ctx.drawImage(cutIcons[refs[t]],cx-67,y+13,134,134);
+            ctx.drawImage(cutIcons[refs[t]],cx-59,y+11,118,118);
           }else{
             // The former Raatheeb illustration is retained in Baith (swap).
             const source=t===6?7:t;
             const ox=54+(source%4)*238,oy=510+Math.floor(source/4)*279;
             ctx.save();ctx.beginPath();ctx.roundRect(x+5,y+5,size-10,size-10,19);ctx.clip();
+            ctx.filter=(t===9||t===10)?'grayscale(1)':'none';
             ctx.drawImage(original,(ox+14)*sx,(oy+14)*sy,177*sx,172*sy,x+5,y+5,size-10,size-10);
+            ctx.filter='none';
             ctx.restore();
           }
           ctx.font='31px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffe5ae';
-          ctx.fillText(names[t],cx,y+193);
+          ctx.fillText(names[t],cx,y+173);
         }
         ctx.restore();original.close();icons.close();
         return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Canvas encoding failed')),'image/png'));
@@ -302,7 +315,7 @@
       };
 
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261202-ORIGINAL-BOOKS.js?v=canvas-hizb-45c90cd';
+      script.src = 'flutter_bootstrap-RIYAD20261205-HOME-FINISH.js';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
