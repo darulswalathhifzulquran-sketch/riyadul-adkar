@@ -206,42 +206,73 @@
         const ctx=canvas.getContext('2d',{willReadFrequently:true});
         ctx.drawImage(original,0,0);
         const sx=canvas.width/1024,sy=canvas.height/1536;
-        // Rebuild the background from clean gaps between the original cards.
-        // A smooth local field avoids the rectangular panel and horizontal streaks.
-        const old=ctx.getImageData(0,0,canvas.width,canvas.height);
-        const fresh=ctx.createImageData(canvas.width,canvas.height);
-        fresh.data.set(old.data);
-        const W=canvas.width,H=canvas.height,p=old.data,q=fresh.data;
-        // Continue the upper navy artwork across the entire folder area.
-        // Sample clean horizontal bands above and below the grid, retaining the decorative outer edges.
-        const topY=455,bottomY=1450;
-        function band(x,y){
-          const values=[[],[],[]];
-          for(let dy=-8;dy<=8;dy+=2)for(let dx=-5;dx<=5;dx+=2){
-            const xx=Math.max(0,Math.min(W-1,Math.round((x+dx)*sx)));
-            const yy=Math.max(0,Math.min(H-1,Math.round((y+dy)*sy)));
-            const i=(yy*W+xx)*4;
-            if(p[i]<45&&p[i+1]<80&&p[i+2]<125)for(let k=0;k<3;k++)values[k].push(p[i+k]);
-          }
-          return values.map((v,k)=>v.length?v.sort((a,b)=>a-b)[Math.floor(v.length/2)]:[6,30,55][k]);
+        // Riyadul Adkar: ornamental mosque artwork, independent of navigation.
+        // Keep the original masthead and the compiled Flutter hit regions.
+        ctx.save();ctx.scale(sx,sy);
+        ctx.beginPath();ctx.rect(0,178,1024,1358);ctx.clip();
+        ctx.fillStyle='#031b3a';ctx.fillRect(0,178,1024,1358);
+        function path(d,fill,stroke,width){
+          const p=new Path2D(d);
+          if(fill){ctx.fillStyle=fill;ctx.fill(p);}
+          if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width||1;ctx.stroke(p);}
         }
-        const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
-        const xs=[0,128,256,384,512,640,768,896,1024];
-        const top=xs.map(x=>band(x,topY)),bottom=xs.map(x=>band(x,bottomY));
-        for(let y=Math.round(470*sy);y<Math.min(H,Math.round(1410*sy));y++){
-          const yy=y/sy,v=smooth((yy-470)/940);
-          for(let x=0;x<W;x++){
-            const xx=x/sx,j=Math.min(7,Math.floor(xx/128)),u=smooth((xx-xs[j])/128);
-            const a=smooth(Math.min(xx/24,(1024-xx)/24,(yy-470)/16,(1410-yy)/16));
-            const n=(y*W+x)*4;
-            for(let k=0;k<3;k++){
-              const t=top[j][k]*(1-u)+top[j+1][k]*u;
-              const b=bottom[j][k]*(1-u)+bottom[j+1][k]*u;
-              q[n+k]=Math.round(p[n+k]*(1-a)+(t*(1-v)+b*v)*a);
+        const gold=ctx.createLinearGradient(0,178,1024,1536);
+        gold.addColorStop(0,'#715025');gold.addColorStop(.23,'#d8af55');
+        gold.addColorStop(.5,'#8c662d');gold.addColorStop(.8,'#e0b75d');gold.addColorStop(1,'#785224');
+        function ornament(){
+          // Mirrored ogee arches and fine botanical flourishes.
+          const arch='M 14 286 Q 14 104 148 91 Q 170 28 259 45 Q 351 0 418 24 Q 480 6 512 -38 Q 544 6 606 24 Q 673 0 765 45 Q 854 28 876 91 Q 1010 104 1010 286';
+          for(let k=0;k<3;k++){
+            ctx.save();ctx.translate(512,0);ctx.scale(1-k*.095,1-k*.08);ctx.translate(-512,k*28);
+            path(arch,null,k===1?'#24466a':gold,k===1?8:3);
+            ctx.restore();
+          }
+          for(const side of [1,-1]){
+            ctx.save();ctx.translate(side===1?0:1024,0);ctx.scale(side,1);
+            for(let y=9;y<250;y+=52){
+              ctx.save();ctx.translate(40,y);
+              path('M 0 36 C 38 30 8 -4 47 -8 C 19 9 66 26 72 0 M 21 24 Q 4 0 24 -8 Q 35 7 21 24 M 45 14 Q 67 12 67 29 Q 50 30 45 14',null,gold,1.6);
+              ctx.restore();
             }
+            for(let x=100;x<440;x+=68){
+              ctx.save();ctx.translate(x,10);
+              path('M 0 26 Q 20 -4 44 12 Q 24 14 31 36 Q 42 18 59 25 M 13 17 Q -3 8 8 -2 Q 21 5 13 17',null,gold,1.5);
+              ctx.restore();
+            }
+            ctx.restore();
           }
         }
-        ctx.putImageData(fresh,0,0);
+        function mosque(cx,base,scale){
+          ctx.save();ctx.translate(cx,base);ctx.scale(scale,scale);
+          const halo=ctx.createRadialGradient(0,-145,8,0,-145,230);
+          halo.addColorStop(0,'#c9a76b');halo.addColorStop(.25,'#55718b');halo.addColorStop(.57,'#153c66');halo.addColorStop(1,'rgba(3,27,58,0)');
+          ctx.fillStyle=halo;ctx.fillRect(-300,-370,600,420);
+          ctx.fillStyle='#03162f';
+          for(const x of [-250,-180,-118,118,180,250]){
+            const h=Math.abs(x)===180?210:Math.abs(x)===118?132:92;
+            ctx.fillRect(x-8,-h,16,h);
+            ctx.fillRect(x-13,-h+20,26,7);
+            path('M '+(x-12)+' '+(-h)+' Q '+(x-14)+' '+(-h-12)+' '+x+' '+(-h-23)+' Q '+(x+14)+' '+(-h-12)+' '+(x+12)+' '+(-h)+' Z','#03162f');
+            ctx.fillRect(x-1,-h-31,2,10);
+          }
+          path('M -94 0 L -94 -89 C -138 -138 -54 -183 0 -235 C 54 -183 138 -138 94 -89 L 94 0 Z','#03162f');
+          path('M -94 -89 Q 0 -111 94 -89 M -98 -76 Q 0 -96 98 -76',null,'#23466c',4);
+          path('M 0 -235 L 0 -256',null,'#071b36',4);
+          path('M 10 -283 A 15 15 0 1 0 10 -259 A 12 12 0 1 1 10 -283 Z','#071b36');
+          const fade=ctx.createLinearGradient(0,-36,0,10);
+          fade.addColorStop(0,'rgba(3,27,58,0)');fade.addColorStop(1,'#031b3a');
+          ctx.fillStyle=fade;ctx.fillRect(-300,-36,600,46);
+          ctx.restore();
+        }
+        ctx.save();ctx.translate(0,214);ornament();ctx.restore();
+        mosque(512,481,.86);
+        ctx.save();ctx.translate(0,1510);ctx.scale(1,-1);ornament();ctx.restore();
+        mosque(512,1510,.62);
+        for(let i=0;i<46;i++){
+          const x=42+((i*137+29)%940), y=i<25?215+((i*73)%220):1324+((i*41)%184);
+          if(Math.abs(x-512)>65){ctx.fillStyle=i%4===0?'#d7b56a':'#796039';ctx.fillRect(x,y,i%4===0?2:1,i%4===0?2:1);}
+        }
+        ctx.restore();
         ctx.save();ctx.scale(sx,sy);
         ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
         const names=['Quran','Dikr','Swalath','Dua','Moulid','Malappatt','Baith','Raatheeb','Majlisunoor','Other','Search','Counter'];
@@ -278,11 +309,11 @@
         const loadIcon=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='data:image/png;base64,'+src;});
         const [bookIcon,lanternIcon]=await Promise.all([loadIcon('iVBORw0KGgoAAAANSUhEUgAAADkAAAAoAQMAAAB+XMD4AAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAABzSURBVHja3ca9DYJQGADA40EMHUQ7GymcA91M4hZu40/lFhTEUFpYYKJ+Nk7hVeezi4jYdMkeJ5JoPLckBiPSw7trjBIOkHAHc0rWkp8/i0WvlA/UuVJfUGvKmUKqXjfL1YSqv+YTGS1nkF96iDi2WUT3BU0PIji75IsbAAAAAElFTkSuQmCC'),loadIcon('iVBORw0KGgoAAAANSUhEUgAAABwAAABLAQMAAABZSHWYAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAACiSURBVHjabZBBCsJADEVfv120ICiewCP0CD2KR/AIc7S5iQOCuMxCsIo2Lmaw0ppFSPj5n0dwcxMWEJeIaEEAwkHs+rziD7ciTO0OxZsiOBvTmxt6MaIBR1aOQ3akssZvSp+nfVEjswrQkdyOqrKjgbMPSxZAPBdURYh/jmetpySPEHTiumCJ0P0wT+AAJDBtATVUqEZoxRoROmoODvnZLXwAt048e97B7AQAAAAASUVORK5CYII=')]);
         for(let t=0;t<12;t++){
-          const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=531+row*279,size=140,x=cx-size/2;
+          const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=551+row*279,size=140,x=cx-size/2;
           const bg=ctx.createLinearGradient(x,y,x+size,y+size);
           bg.addColorStop(0,'#2d5069');bg.addColorStop(1,'#15334b');
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x,y,size,size,24);ctx.fill();
-          ctx.strokeStyle='#d9b36d';ctx.lineWidth=2;ctx.stroke();
+          ctx.strokeStyle='#e5c26e';ctx.lineWidth=2.5;ctx.stroke();
           if(t===5||t===6){
             const icon=t===5?lanternIcon:bookIcon;
             const scale=Math.min(110/icon.width,110/icon.height);
