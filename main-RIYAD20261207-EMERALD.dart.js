@@ -46901,7 +46901,24 @@ c=B.hX[f]-d
 a2.push(new A.j7(0,g,0,a0,a0,e,new A.pd(a0,B.x,new A.kh(B.b6,B.aY,B.x,A.b([new A.j7(0,-d*e/c,a0,a0,q,1536*e/c,new A.Fs(i.SX(o),a0),a0)],s),a0),a0),a0))}d=this.a
 c=d.d
 a2.push(d.V0(c,68,"Open menu",j,o,82,850,102))
-a2.push(d.V0(new A.af2(d,1),57,"Begin your daily Adkar",j,o,266,122,369))
+// Riyadul Adkar: native horizontal banner list, using the existing Counter route.
+var bannerW=904*o,bannerH=j.$1(451)-j.$1(202),bannerScaleY=bannerH/249;
+var bannerLocal=new A.af5(!1,bannerScaleY*1536,null);
+var bannerBuilder=new A.axS(null,null,null,null);
+bannerBuilder.$2=function(context,index){
+  var children=A.b([new A.j7(-60*o,-202*bannerScaleY,null,null,q,1536*bannerScaleY,new A.Fs(d.SX(o),null),null)],t.p);
+  if(index===1){
+    var cream=new A.u(1,248/255,225/255,182/255,B.e),ink=new A.u(1,7/255,53/255,47/255,B.e);
+    var titleStyle=A.f3(null,null,ink,null,null,null,null,null,null,null,null,43*o,null,null,null,null,null,!0,null,null,null,null,null,null,null,null);
+    var title=A.bt("Make Every\nDhikr Count",2,null,null,null,titleStyle,null,B.Q,null);
+    children.push(new A.j7(55*o,54*bannerScaleY,null,null,406*o,111*bannerScaleY,A.fX(B.G,title,B.u,cream,null,null,null,null,null,null),null));
+  }
+  children.push(d.V0(new A.af2(d,11),57,"Open Counter",bannerLocal,o,266,62,167));
+  return new A.pd(null,B.x,new A.kh(B.b6,B.aY,B.x,children,null),null);
+};
+var bannerList=A.O_(bannerW,null,bannerBuilder,2,null,new A.al(0,0,0,0));
+bannerList.c=B.aA;
+a2.push(new A.j7(60*o,j.$1(202),null,null,bannerW,bannerH,bannerList,null))
 for(b=0;b<12;++b){i=B.f.bY(b,3)
 g=B.f.f3(b,3)
 a2.push(d.V0(new A.af2(d,b),174,"Open "+B.pE[b].b,j,o,276,60+i*314,534+g*199))}
