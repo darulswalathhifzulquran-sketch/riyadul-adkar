@@ -32,9 +32,9 @@
   <title>رياض الأذكار</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body style="margin:0;background:#061c32">
+<body style="margin:0;background:#003b38">
   <!-- Visible while Flutter downloads/initializes; removed on first frame. -->
-  <div id="startup" role="status" aria-live="polite" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#061c32;color:#fff;z-index:9999;font:14px Arial,sans-serif">
+  <div id="startup" role="status" aria-live="polite" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#003b38;color:#fff;z-index:9999;font:14px Arial,sans-serif">
     <div dir="rtl" style="color:#ffe4a2;font-size:30px;margin-bottom:16px">رياض الأذكار</div>
     <div style="width:30px;height:30px;border:3px solid #ffffff40;border-top-color:#ffe4a2;border-radius:50%;animation:rotate 0.9s linear infinite"></div>
     <p id="loading-text" style="margin-top:16px">Opening Riyadul Adkar...</p>
@@ -195,86 +195,51 @@
       // Requested monochrome home icons, without replacing the original books or navigation.
       const originalHomeFetch = window.fetch.bind(window);
       let homeArtworkPromise;
+      // Reference-inspired emerald and ivory home, with original Flutter routes.
       async function composeHomeArtwork(response) {
         const original = await createImageBitmap(await response.clone().blob());
-        const sheetResponse = await originalHomeFetch(new URL('assets/assets/images/riyad_reference_icons_v2.webp?v=20261205',document.baseURI).href, {cache:'no-store'});
-        if (!sheetResponse.ok) throw Error('Reference icon artwork unavailable');
-        const icons = await createImageBitmap(await sheetResponse.blob());
-        if(icons.width!==640 || icons.height!==320) throw Error('Unexpected reference sheet dimensions');
+        const sheetResponse = await originalHomeFetch(new URL('assets/assets/images/riyad_reference_icons_v2.webp?v=20261205',document.baseURI).href,{cache:'no-store'});
+        if(!sheetResponse.ok) throw Error('Icon artwork unavailable');
+        const icons=await createImageBitmap(await sheetResponse.blob());
+        if(icons.width!==640||icons.height!==320)throw Error('Unexpected icon sheet');
         const canvas=document.createElement('canvas');
-        canvas.width=original.width; canvas.height=original.height;
+        canvas.width=1024; canvas.height=1536;
         const ctx=canvas.getContext('2d',{willReadFrequently:true});
-        ctx.drawImage(original,0,0);
-        const sx=canvas.width/1024,sy=canvas.height/1536;
-        // Riyadul Adkar: ornamental mosque artwork, independent of navigation.
-        // Keep the original masthead and the compiled Flutter hit regions.
-        ctx.save();ctx.scale(sx,sy);
-        ctx.beginPath();ctx.rect(0,178,1024,1358);ctx.clip();
-        ctx.fillStyle='#031b3a';ctx.fillRect(0,178,1024,1358);
-        function path(d,fill,stroke,width){
-          const p=new Path2D(d);
-          if(fill){ctx.fillStyle=fill;ctx.fill(p);}
-          if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width||1;ctx.stroke(p);}
+        const green='#003b38', deep='#002b2b', gold='#e5b751', ivory='#f8f3e8', ink='#07352f';
+        function rounded(x,y,w,h,r,fill,stroke,line=2){
+          ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+          if(fill){ctx.fillStyle=fill;ctx.fill();}
+          if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke();}
         }
-        const gold=ctx.createLinearGradient(0,178,1024,1536);
-        gold.addColorStop(0,'#715025');gold.addColorStop(.23,'#d8af55');
-        gold.addColorStop(.5,'#8c662d');gold.addColorStop(.8,'#e0b75d');gold.addColorStop(1,'#785224');
-        function ornament(){
-          // Mirrored ogee arches and fine botanical flourishes.
-          const arch='M 14 286 Q 14 104 148 91 Q 170 28 259 45 Q 351 0 418 24 Q 480 6 512 -38 Q 544 6 606 24 Q 673 0 765 45 Q 854 28 876 91 Q 1010 104 1010 286';
-          for(let k=0;k<3;k++){
-            ctx.save();ctx.translate(512,0);ctx.scale(1-k*.095,1-k*.08);ctx.translate(-512,k*28);
-            path(arch,null,k===1?'#24466a':gold,k===1?8:3);
-            ctx.restore();
-          }
-          for(const side of [1,-1]){
-            ctx.save();ctx.translate(side===1?0:1024,0);ctx.scale(side,1);
-            for(let y=9;y<250;y+=52){
-              ctx.save();ctx.translate(40,y);
-              path('M 0 36 C 38 30 8 -4 47 -8 C 19 9 66 26 72 0 M 21 24 Q 4 0 24 -8 Q 35 7 21 24 M 45 14 Q 67 12 67 29 Q 50 30 45 14',null,gold,1.6);
-              ctx.restore();
-            }
-            for(let x=100;x<440;x+=68){
-              ctx.save();ctx.translate(x,10);
-              path('M 0 26 Q 20 -4 44 12 Q 24 14 31 36 Q 42 18 59 25 M 13 17 Q -3 8 8 -2 Q 21 5 13 17',null,gold,1.5);
-              ctx.restore();
-            }
-            ctx.restore();
-          }
+        function label(str,x,y,size,color,weight='600',align='center',font='Arial,sans-serif'){
+          ctx.font=weight+' '+size+'px '+font;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y);
         }
-        function mosque(cx,base,scale){
-          ctx.save();ctx.translate(cx,base);ctx.scale(scale,scale);
-          const halo=ctx.createRadialGradient(0,-145,8,0,-145,230);
-          halo.addColorStop(0,'#c9a76b');halo.addColorStop(.25,'#55718b');halo.addColorStop(.57,'#153c66');halo.addColorStop(1,'rgba(3,27,58,0)');
-          ctx.fillStyle=halo;ctx.fillRect(-300,-370,600,420);
-          ctx.fillStyle='#03162f';
-          for(const x of [-250,-180,-118,118,180,250]){
-            const h=Math.abs(x)===180?210:Math.abs(x)===118?132:92;
-            ctx.fillRect(x-8,-h,16,h);
-            ctx.fillRect(x-13,-h+20,26,7);
-            path('M '+(x-12)+' '+(-h)+' Q '+(x-14)+' '+(-h-12)+' '+x+' '+(-h-23)+' Q '+(x+14)+' '+(-h-12)+' '+(x+12)+' '+(-h)+' Z','#03162f');
-            ctx.fillRect(x-1,-h-31,2,10);
-          }
-          path('M -94 0 L -94 -89 C -138 -138 -54 -183 0 -235 C 54 -183 138 -138 94 -89 L 94 0 Z','#03162f');
-          path('M -94 -89 Q 0 -111 94 -89 M -98 -76 Q 0 -96 98 -76',null,'#23466c',4);
-          path('M 0 -235 L 0 -256',null,'#071b36',4);
-          path('M 10 -283 A 15 15 0 1 0 10 -259 A 12 12 0 1 1 10 -283 Z','#071b36');
-          const fade=ctx.createLinearGradient(0,-36,0,10);
-          fade.addColorStop(0,'rgba(3,27,58,0)');fade.addColorStop(1,'#031b3a');
-          ctx.fillStyle=fade;ctx.fillRect(-300,-36,600,46);
-          ctx.restore();
-        }
-        ctx.save();ctx.translate(0,214);ornament();ctx.restore();
-        mosque(512,481,.86);
-        ctx.save();ctx.translate(0,1510);ctx.scale(1,-1);ornament();ctx.restore();
-        mosque(512,1510,.62);
-        for(let i=0;i<46;i++){
-          const x=42+((i*137+29)%940), y=i<25?215+((i*73)%220):1324+((i*41)%184);
-          if(Math.abs(x-512)>65){ctx.fillStyle=i%4===0?'#d7b56a':'#796039';ctx.fillRect(x,y,i%4===0?2:1,i%4===0?2:1);}
-        }
-        ctx.restore();
-        ctx.save();ctx.scale(sx,sy);
-        ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+        function path(d,fill,stroke,line=3){const p=new Path2D(d);if(fill){ctx.fillStyle=fill;ctx.fill(p);}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke(p);}}
+        const base=ctx.createLinearGradient(0,0,1024,1536);base.addColorStop(0,'#003b38');base.addColorStop(.65,'#00413d');base.addColorStop(1,'#002c2b');ctx.fillStyle=base;ctx.fillRect(0,0,1024,1536);
+        const metal=ctx.createLinearGradient(0,0,1024,500);metal.addColorStop(0,'#bd8127');metal.addColorStop(.5,'#ffe7a1');metal.addColorStop(1,'#c58a33');
+        ctx.save();ctx.globalAlpha=.34;for(let y=-15;y<170;y+=34)for(let x=-20;x<1050;x+=34){if(x<245||x>780){path('M '+x+' '+(y-13)+' l 13 13 -13 13 -13 -13 Z',null,'#30a39a',1.3);}}ctx.restore();
+        const arch='M 12 210 Q 12 128 66 104 Q 76 62 142 54 Q 155 16 243 23 Q 280 -1 326 -14 M 1012 210 Q 1012 128 958 104 Q 948 62 882 54 Q 869 16 781 23 Q 744 -1 698 -14';
+        path(arch,null,metal,7);ctx.save();ctx.translate(512,0);ctx.scale(.975,.96);ctx.translate(-512,9);path(arch,null,'#f8d77d',2);ctx.restore();
+        path('M 475 49 Q 477 27 512 11 Q 547 27 549 49 L 549 62 Q 530 53 512 65 Q 494 53 475 62 Z',null,'#f6ce76',3);
+        path('M 483 53 Q 499 49 512 58 Q 525 49 541 53 M 512 58 V 70 M 479 66 Q 496 61 512 70 Q 528 61 545 66',null,'#f6ce76',3);
+        label('رياض الأذكار',512,108,76,'#f9d47d','600','center','Georgia, serif');
+        label('R I Y A D U L   A D K A R',512,169,23,'#f9d47d','600');
+        path('M 198 168 H 292 M 732 168 H 826',null,metal,3);
+        rounded(850,102,82,68,16,deep,'#f7d07a',2);
+        path('M 872 122 H 910 M 872 136 H 910 M 872 150 H 910',null,'#ffe5a1',4);
+        // Warm, illustrated daily-Adkar hero. The reference photo is not embedded.
+        ctx.save();ctx.beginPath();ctx.roundRect(60,202,904,249,31);ctx.clip();
+        const hero=ctx.createLinearGradient(60,202,964,451);hero.addColorStop(0,'#f4d49b');hero.addColorStop(.46,'#f9e5bf');hero.addColorStop(1,'#738b81');ctx.fillStyle=hero;ctx.fillRect(60,202,904,249);
+        const sun=ctx.createRadialGradient(640,286,3,640,286,220);sun.addColorStop(0,'#fff1c7');sun.addColorStop(1,'rgba(255,224,160,0)');ctx.fillStyle=sun;ctx.fillRect(480,202,484,249);
+        path('M 712 452 V 320 C 712 276 765 260 817 213 C 869 260 922 276 922 320 V 452 Z','#849990','#d7ad60',9);
+        ctx.save();ctx.globalAlpha=.6;path('M 505 390 V 346 H 518 V 311 H 524 V 294 L 530 311 V 346 H 544 Q 537 322 574 303 Q 611 322 604 346 H 620 V 292 H 627 V 276 L 634 292 V 346 H 646 V 390 Z','#285550');ctx.restore();
+        ctx.save();ctx.translate(817,388);ctx.rotate(-.17);rounded(-125,-55,243,131,9,'#123b37','#bc8737',5);rounded(-112,-44,217,107,6,null,'#e9c26b',3);rounded(-103,-36,199,91,4,null,'#cba355',1);path('M 0 -29 L 21 -6 42 13 21 32 0 53 -21 32 -42 13 -21 -6 Z',null,'#e9c26b',3);label('القرآن الكريم',0,13,19,'#f3d690','600','center','Georgia, serif');ctx.restore();
+        for(let i=0;i<23;i++){const x=687+Math.cos(i*2*Math.PI/23)*112,y=386+Math.sin(i*2*Math.PI/23)*55;const bead=ctx.createRadialGradient(x-3,y-4,1,x,y,11);bead.addColorStop(0,'#f4b85d');bead.addColorStop(.55,'#a96122');bead.addColorStop(1,'#5a3218');ctx.fillStyle=bead;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();}
+        label('R I Y A D U L   A D K A R',122,241,22,'#70511e','600','left');
+        label('Begin Your',122,290,53,ink,'700','left','Georgia, serif');label('Daily Adkar',122,345,53,ink,'700','left','Georgia, serif');
+        rounded(122,369,266,57,28,'#00443d');label('Open Now  ›',255,398,29,'#ffe7a8','700');
+        ctx.restore();rounded(60,202,904,249,31,null,'#f7d890',2.5);
+        // One real banner, without misleading inactive slide controls.
         const names=['Quran','Dikr','Swalath','Dua','Moulid','Malappatt','Baith','Raatheeb','Majlisunoor','Other','Search','Counter'];
         const refs={0:0,1:1,2:2,3:3,4:4,7:5,8:6,11:7};
         function transparentIcon(i){
@@ -306,49 +271,40 @@
           cc.putImageData(d,0,0);return cut;
         }
         const cutIcons=Array.from({length:8},(_,i)=>transparentIcon(i));
+
         const loadIcon=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='data:image/png;base64,'+src;});
         const [bookIcon,lanternIcon]=await Promise.all([loadIcon('iVBORw0KGgoAAAANSUhEUgAAADkAAAAoAQMAAAB+XMD4AAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAABzSURBVHja3ca9DYJQGADA40EMHUQ7GymcA91M4hZu40/lFhTEUFpYYKJ+Nk7hVeezi4jYdMkeJ5JoPLckBiPSw7trjBIOkHAHc0rWkp8/i0WvlA/UuVJfUGvKmUKqXjfL1YSqv+YTGS1nkF96iDi2WUT3BU0PIji75IsbAAAAAElFTkSuQmCC'),loadIcon('iVBORw0KGgoAAAANSUhEUgAAABwAAABLAQMAAABZSHWYAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAACiSURBVHjabZBBCsJADEVfv120ICiewCP0CD2KR/AIc7S5iQOCuMxCsIo2Lmaw0ppFSPj5n0dwcxMWEJeIaEEAwkHs+rziD7ciTO0OxZsiOBvTmxt6MaIBR1aOQ3akssZvSp+nfVEjswrQkdyOqrKjgbMPSxZAPBdURYh/jmetpySPEHTiumCJ0P0wT+AAJDBtATVUqEZoxRoROmoODvnZLXwAt048e97B7AQAAAAASUVORK5CYII=')]);
+
         for(let t=0;t<12;t++){
-          const col=t%4,row=Math.floor(t/4),cx=156+col*238,y=551+row*279,size=140,x=cx-size/2;
-          const bg=ctx.createLinearGradient(x,y,x+size,y+size);
-          bg.addColorStop(0,'#2d5069');bg.addColorStop(1,'#15334b');
-          ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x,y,size,size,24);ctx.fill();
-          ctx.strokeStyle='#e5c26e';ctx.lineWidth=2.5;ctx.stroke();
+          const x=60+t%3*314,y=534+Math.floor(t/3)*199,w=276,h=174,cx=x+w/2;
+          const card=ctx.createLinearGradient(x,y,x+w,y+h);card.addColorStop(0,'#fffdf8');card.addColorStop(1,'#eee6d4');
+          ctx.save();ctx.shadowColor='#001c1b99';ctx.shadowBlur=17;ctx.shadowOffsetY=6;rounded(x,y,w,h,34,card,metal,5);ctx.restore();
+          rounded(x+6,y+6,w-12,h-12,28,null,'#f9e8ba',1.4);
           if(t===5||t===6){
-            const icon=t===5?lanternIcon:bookIcon;
-            const scale=Math.min(110/icon.width,110/icon.height);
-            const w=icon.width*scale,h=icon.height*scale;
-            ctx.drawImage(icon,cx-w/2,y+(size-h)/2,w,h);
+            const im=t===5?lanternIcon:bookIcon;const sc=Math.min(103/im.width,95/im.height);ctx.drawImage(im,cx-im.width*sc/2,y+12+(95-im.height*sc)/2,im.width*sc,im.height*sc);
           }else if(Object.prototype.hasOwnProperty.call(refs,t)){
-            ctx.drawImage(cutIcons[refs[t]],cx-59,y+11,118,118);
-          }else if(t===9||t===10){
-            // Draw only the monochrome symbol; never copy the old card background.
-            ctx.save();
-            ctx.translate(cx,y+70);
-            ctx.strokeStyle='#101619';ctx.fillStyle='#101619';
-            ctx.lineWidth=7;ctx.lineJoin='round';ctx.lineCap='round';
-            if(t===10){
-              ctx.beginPath();ctx.arc(-12,-12,33,0,Math.PI*2);ctx.stroke();
-              ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(13,13);ctx.lineTo(48,48);ctx.stroke();
-              ctx.strokeStyle='#a4b1b8';ctx.lineWidth=2;
-              ctx.beginPath();ctx.arc(-12,-12,38,0,Math.PI*2);ctx.stroke();
-            }else{
-              ctx.beginPath();ctx.moveTo(-39,48);ctx.lineTo(-39,-8);
-              ctx.bezierCurveTo(-39,-31,-12,-40,0,-53);
-              ctx.bezierCurveTo(12,-40,39,-31,39,-8);
-              ctx.lineTo(39,48);ctx.closePath();ctx.stroke();
-              ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-27,46);ctx.lineTo(-27,-7);
-              ctx.quadraticCurveTo(-27,-25,0,-39);ctx.quadraticCurveTo(27,-25,27,-7);
-              ctx.lineTo(27,46);ctx.stroke();
-              ctx.beginPath();ctx.moveTo(-45,48);ctx.lineTo(45,48);ctx.stroke();
-            }
-            ctx.restore();
+            ctx.drawImage(cutIcons[refs[t]],cx-61,y+7,122,110);
+          }else if(t===9){
+            ctx.save();ctx.translate(cx,y+59);path('M -43 48 V -4 Q -43 -27 0 -51 Q 43 -27 43 -4 V 48 Z',null,'#b78228',8);path('M -30 45 V -4 Q -30 -21 0 -35 Q 30 -21 30 -4 V 45 M -53 48 H 53',null,ink,5);ctx.restore();
+          }else{
+            ctx.save();ctx.translate(cx,y+60);ctx.strokeStyle=ink;ctx.lineWidth=8;ctx.beginPath();ctx.arc(-11,-12,34,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#c08b30';ctx.lineWidth=5;ctx.beginPath();ctx.arc(-11,-12,42,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=ink;ctx.lineWidth=15;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(16,15);ctx.lineTo(45,44);ctx.stroke();ctx.restore();
           }
-          ctx.font='31px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffe5ae';
-          ctx.fillText(names[t],cx,y+173);
+          label(names[t],cx,y+137,31,ink,'700');
         }
-        ctx.restore();original.close();icons.close();
-        return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Canvas encoding failed')),'image/png'));
+        rounded(34,1350,956,137,44,'#fffdf8');
+        rounded(66,1365,240,107,45,'#00463f','#d9b765',2);
+        path('M 155 1408 L 186 1382 217 1408 H 207 V 1430 H 193 V 1414 H 179 V 1430 H 165 V 1408 Z','#f7d477');
+        label('Home',186,1448,26,'#f9d67c','700');
+        for(const x of [318,540,754])path('M '+x+' 1374 V 1462',null,'#d8d1c5',1.5);
+        path('M 400 1387 H 454 Q 437 1398 454 1409 H 400 Q 384 1398 400 1387 Z M 400 1412 H 454 Q 437 1423 454 1434 H 400 Q 384 1423 400 1412 Z',null,ink,3);
+        label('Library',428,1450,26,ink,'600');
+        path('M 619 1393 Q 650 1378 681 1393 Q 693 1415 662 1428 L 641 1428 622 1440 625 1424 Q 604 1415 619 1393 Z',null,'#9a9f95',3);
+        label('AI Chat',647,1448,24,'#92978d','600');label('Coming soon',647,1470,13,'#777e73','500');
+        for(let y=1388;y<=1414;y+=26)for(let x=849;x<=875;x+=26)rounded(x,y,19,19,4,null,ink,3);
+        label('More',872,1450,26,ink,'600');
+        label('About Jamia',512,1510,19,'#e7cd91','500');
+        original.close();icons.close();
+        return await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(Error('Canvas encoding failed')),'image/png'));
       }
       window.fetch = async function(input, init) {
         const url = new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,document.baseURI);
@@ -368,7 +324,7 @@
       };
 
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261205-HOME-FINISH.js';
+      script.src = 'flutter_bootstrap-RIYAD20261207-EMERALD.js';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
