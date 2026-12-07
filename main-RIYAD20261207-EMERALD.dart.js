@@ -46913,7 +46913,9 @@ bannerBuilder.$2=function(context,index){
     var title=A.bt("Make Every\nDhikr Count",2,null,null,null,titleStyle,null,B.Q,null);
     children.push(new A.j7(55*o,54*bannerScaleY,null,null,406*o,111*bannerScaleY,A.fX(B.G,title,B.u,cream,null,null,null,null,null,null),null));
   }
-  children.push(d.V0(new A.af2(d,11),57,"Open Counter",bannerLocal,o,266,62,167));
+  var openCounter=new A.af3(context);
+  openCounter.$0=function(){return A.cc(context,!1).fK(A.qc(new A.aqI(),null,t.z));};
+  children.push(d.V0(openCounter,249,"Open Counter",bannerLocal,o,904,0,0));
   return new A.pd(null,B.x,new A.kh(B.b6,B.aY,B.x,children,null),null);
 };
 var bannerList=A.O_(null,null,bannerBuilder,2,bannerW,new A.al(0,0,0,0));
