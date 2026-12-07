@@ -46906,19 +46906,31 @@ var bannerW=904*o,bannerH=j.$1(451)-j.$1(202),bannerScaleY=bannerH/249;
 var bannerLocal=new A.af5(!1,bannerScaleY*1536,null);
 var bannerBuilder=new A.axS(null,null,null,null);
 bannerBuilder.$2=function(context,index){
+  var scrollState=A.hQ(context,null);
+  if(scrollState && !scrollState.riyadAutoSlide){
+    scrollState.riyadAutoSlide=setInterval(function(){
+      try{
+        if(scrollState.c==null || context.e==null){clearInterval(scrollState.riyadAutoSlide);scrollState.riyadAutoSlide=null;return;}
+        var pos=scrollState.d;
+        if(document.hidden||!pos||pos.Q==null||pos.Q<=0||pos.at==null)return;
+        pos.wD(pos.at>=pos.Q-1?0:Math.min(pos.Q,(Math.round(pos.at/bannerW)+1)*bannerW),B.od,B.b8);
+      }catch(e){clearInterval(scrollState.riyadAutoSlide);scrollState.riyadAutoSlide=null;}
+    },4500);
+  }
   var children=A.b([new A.j7(-60*o,-202*bannerScaleY,null,null,q,1536*bannerScaleY,new A.Fs(d.SX(o),null),null)],t.p);
-  if(index===1){
+  if(index===1||index===2){
     var cream=new A.u(1,248/255,225/255,182/255,B.e),ink=new A.u(1,7/255,53/255,47/255,B.e);
     var titleStyle=A.f3(null,null,ink,null,null,null,null,null,null,null,null,43*o,null,null,null,null,null,!0,null,null,null,null,null,null,null,null);
-    var title=A.bt("Make Every\nDhikr Count",2,null,null,null,titleStyle,null,B.Q,null);
+    var title=A.bt(index===1?"Make Every\nDhikr Count":"Continue Your\nDaily Reading",2,null,null,null,titleStyle,null,B.Q,null);
     children.push(new A.j7(55*o,54*bannerScaleY,null,null,406*o,111*bannerScaleY,A.fX(B.G,title,B.u,cream,null,null,null,null,null,null),null));
   }
   var openCounter=new A.af3(context);
   openCounter.$0=function(){return A.cc(context,!1).fK(A.qc(new A.aqI(),null,t.z));};
-  children.push(d.V0(openCounter,249,"Open Counter",bannerLocal,o,904,0,0));
+  if(index===2)openCounter.$0=function(){d.c.$1("quran");};
+  children.push(d.V0(openCounter,249,index===2?"Open Quran":"Open Counter",bannerLocal,o,904,0,0));
   return new A.pd(null,B.x,new A.kh(B.b6,B.aY,B.x,children,null),null);
 };
-var bannerList=A.O_(null,null,bannerBuilder,2,bannerW,new A.al(0,0,0,0));
+var bannerList=A.O_(null,null,bannerBuilder,3,bannerW,new A.al(0,0,0,0));
 bannerList.c=B.aA;
 a2.push(new A.j7(60*o,j.$1(202),null,null,bannerW,bannerH,bannerList,null))
 for(b=0;b<12;++b){i=B.f.bY(b,3)
