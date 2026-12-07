@@ -239,7 +239,8 @@
         label('Begin Your',122,290,53,ink,'700','left','Georgia, serif');label('Daily Adkar',122,345,53,ink,'700','left','Georgia, serif');
         rounded(122,369,266,57,28,'#00443d');label('Open Now  ›',255,398,29,'#ffe7a8','700');
         ctx.restore();rounded(60,202,904,249,31,null,'#f7d890',2.5);
-        // One real banner, without misleading inactive slide controls.
+        // Banner artwork is shared by the native horizontal carousel.
+        label('‹  Swipe for more  ›',512,490,22,'#e7cd91','500');
         const names=['Quran','Dikr','Swalath','Dua','Moulid','Malappatt','Baith','Raatheeb','Majlisunoor','Other','Search','Counter'];
         const refs={0:0,1:1,2:2,3:3,4:4,7:5,8:6,11:7};
         function transparentIcon(i){
@@ -324,7 +325,7 @@
       };
 
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261207-EMERALD.js';
+      script.src = 'flutter_bootstrap-RIYAD20261207-EMERALD.js?v=20261207-carousel';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
