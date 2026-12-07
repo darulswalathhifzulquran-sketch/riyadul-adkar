@@ -46916,7 +46916,7 @@ bannerBuilder.$2=function(context,index){
   children.push(d.V0(new A.af2(d,11),57,"Open Counter",bannerLocal,o,266,62,167));
   return new A.pd(null,B.x,new A.kh(B.b6,B.aY,B.x,children,null),null);
 };
-var bannerList=A.O_(bannerW,null,bannerBuilder,2,null,new A.al(0,0,0,0));
+var bannerList=A.O_(null,null,bannerBuilder,2,bannerW,new A.al(0,0,0,0));
 bannerList.c=B.aA;
 a2.push(new A.j7(60*o,j.$1(202),null,null,bannerW,bannerH,bannerList,null))
 for(b=0;b<12;++b){i=B.f.bY(b,3)
