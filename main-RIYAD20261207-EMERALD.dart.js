@@ -46885,7 +46885,8 @@ if(q>620)q=620
 if(!r&&a2){p=a1*1024/1536
 if(q>p)q=p}o=q/1024
 n=1536*o
-a1=n
+// Fill available portrait height, retaining mapped hit regions.
+a1=r?Math.max(n,a1):n
 m=a1-n
 l=r&&m>0
 a2=l?m*0.30:0
