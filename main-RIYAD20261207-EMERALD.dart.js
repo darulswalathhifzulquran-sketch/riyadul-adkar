@@ -47237,7 +47237,7 @@ p===$&&A.a()
 p=p<=0}if(p)return
 p=B.b.gaV(q.d.f).at
 p.toString
-p=B.c.aG(p/q.x)
+p=B.c.aG(p/q.x)*(q.riyadColumns||1)
 s=q.w
 s===$&&A.a()
 r=B.f.aM(p,0,s-1)+1
@@ -47254,7 +47254,7 @@ p=B.b.gaV(r).z
 p.toString
 r=B.b.gaV(r).Q
 r.toString
-n.cZ(B.c.aM((s-1)*q,p,r))}},
+n.cZ(B.c.aM(Math.floor((s-1)/(o.riyadColumns||1))*q,p,r))}},
 UL(a){var s=this,r=B.c.aM(a,0,1)
 s.y=r
 if(r===0){r=s.e
@@ -47349,28 +47349,27 @@ o=A.eF(l,l,B.f3,l,l,q<g?new A.axU(i):l,l,l,"Next page")
 q=A.eF(l,l,A.jT(k?B.kY:B.p4,l,l,l),l,l,$.bh.ab().gM5(),l,l,"Dark / Light")
 n=$.bh.ab()
 m=i.a.c
-h=A.my(A.b([s,p,o,q,A.eF(l,l,A.jT(n.w.m(0,m.a)?B.kW:B.kX,l,l,l),l,l,new A.axV(i),l,l,"Bookmark")],r),l,l,l,h)
+var actions=A.b([s,p,o,q,A.eF(l,l,A.jT(n.w.m(0,m.a)?B.kW:B.kX,l,l,l),l,l,new A.axV(i),l,l,"Bookmark")],r);if(window.innerWidth>=900&&g>1){var toggle=new A.axT(i);toggle.$0=function(){i.riyadSingle=!i.riyadSingle;i.a2(new A.axQ())};actions.splice(0,0,A.eF(l,l,A.bt(i.riyadSingle?"2P":"1P",l,l,l,l,B.mk,l,l,l),l,l,toggle,l,l,i.riyadSingle?"Two pages":"Single page"))}h=A.my(actions,l,l,l,h)
 return A.lL(h,j,g===0?B.Eg:A.v1(new A.axW(i,k)),l,l)},
 $S:87}
 A.axT.prototype={
 $0(){var s=this.a
-return s.Gd(s.r-1)},
+return s.Gd(s.r-(s.riyadColumns||1))},
 $S:0}
 A.axU.prototype={
 $0(){var s=this.a
-return s.Gd(s.r+1)},
+return s.Gd(s.r+(s.riyadColumns||1))},
 $S:0}
 A.axV.prototype={
 $0(){return $.bh.ab().a1H(this.a.a.c.a)},
 $S:0}
 A.axW.prototype={
 $2(a,b){var s,r,q=null,p=B.c.aM(b.b-8,1,1/0),o=b.d,n=B.c.aM(o-8,1,1/0),m=this.a
-if(!m.z||o!==m.x){s=m.r
+var cols=b.b>=900&&!m.riyadSingle?2:1,changed=m.riyadColumns!==cols;m.riyadColumns=cols;if(!m.z||o!==m.x||changed){s=m.r
 m.x=o
 m.z=!0
 $.a_.ok$.push(new A.axR(m,s))}r=m.w
-r===$&&A.a()
-return A.eL(B.b6,A.b([A.O_(o*0.3,m.d,new A.axS(m,p,n,this.b),r,o,q),A.ed(0,new A.tH(m.y,m.gamx(),q),q,q,q,0,0,q)],t.p),B.x,B.aY)},
+r===$&&A.a();var builder=new A.axS(m,p/cols,n,this.b);builder.riyadColumns=cols;return A.eL(B.b6,A.b([A.O_(o*0.3,m.d,builder,Math.ceil(r/cols),o,q),A.ed(0,new A.tH(m.y,m.gamx(),q),q,q,q,0,0,q)],t.p),B.x,B.aY)},
 $S:79}
 A.axR.prototype={
 $1(a){var s,r,q,p=this.a
@@ -47382,13 +47381,10 @@ q=B.b.gaV(r).z
 q.toString
 r=B.b.gaV(r).Q
 r.toString
-s.cZ(B.c.aM((this.b-1)*p,q,r))},
+s.cZ(B.c.aM(Math.floor((this.b-1)/(this.a.riyadColumns||1))*p,q,r))},
 $S:3}
 A.axS.prototype={
-$2(a,b){var s,r=this,q=null,p=r.a,o=b+1,n=B.d.pC(B.f.k(o),4,"0"),m=p.a.c.a
-if(m==="dua-4")s="assets/web_books/dua-4_nov22_page_"+n+".png"
-else s=m==="baith-1"?"assets/web_books/baith-1_nov22_page_"+n+".png":"assets/web_books/"+m+"_page_"+n+".jpg"
-return new A.br(B.ot,A.d9(A.cm(new A.od(new A.Af(s,r.d,o===p.r,q),new A.cM("zoom-book-"+m+"-"+o,t.kK)),r.c,r.b),q,q),q)},
+$2(a,b){var r=this,q=null,p=r.a,cols=r.riyadColumns||1,o=b*cols+1,m=p.a.c.a;function page(num){var s,n=B.d.pC(B.f.k(num),4,"0");if(m==="dua-4")s="assets/web_books/dua-4_nov22_page_"+n+".png";else s=m==="baith-1"?"assets/web_books/baith-1_nov22_page_"+n+".png":"assets/web_books/"+m+"_page_"+n+".jpg";return new A.br(B.ot,A.d9(A.cm(new A.od(new A.Af(s,r.d,num===p.r,q),new A.cM("zoom-book-"+m+"-"+num,t.kK)),r.c,r.b),q,q),q)}if(cols===1)return page(o);return A.hb(A.b([A.hx(o+1<=p.w?page(o+1):A.cm(q,q,q)),A.hx(page(o))],t.p),B.U,B.L,B.a4,0)},
 $S:59}
 A.JY.prototype={
 l(){var s=this,r=s.aT$
