@@ -195,6 +195,7 @@
       // Requested monochrome home icons, without replacing the original books or navigation.
       const originalHomeFetch = window.fetch.bind(window);
       let homeArtworkPromise;
+      let homeReferenceReady=false;
       // Reference-inspired emerald and ivory home, with original Flutter routes.
       async function composeHomeArtwork(response) {
         // Original artwork is retained as fallback; no need to decode it during composition.
@@ -282,9 +283,25 @@
         const loadIcon=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='data:image/png;base64,'+src;});
         const [bookIcon,lanternIcon]=await Promise.all([loadIcon('iVBORw0KGgoAAAANSUhEUgAAADkAAAAoAQMAAAB+XMD4AAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAABzSURBVHja3ca9DYJQGADA40EMHUQ7GymcA91M4hZu40/lFhTEUFpYYKJ+Nk7hVeezi4jYdMkeJ5JoPLckBiPSw7trjBIOkHAHc0rWkp8/i0WvlA/UuVJfUGvKmUKqXjfL1YSqv+YTGS1nkF96iDi2WUT3BU0PIji75IsbAAAAAElFTkSuQmCC'),loadIcon('iVBORw0KGgoAAAANSUhEUgAAABwAAABLAQMAAABZSHWYAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlP/AOW3MEoAAACiSURBVHjabZBBCsJADEVfv120ICiewCP0CD2KR/AIc7S5iQOCuMxCsIo2Lmaw0ppFSPj5n0dwcxMWEJeIaEEAwkHs+rziD7ciTO0OxZsiOBvTmxt6MaIBR1aOQ3akssZvSp+nfVEjswrQkdyOqrKjgbMPSxZAPBdURYh/jmetpySPEHTiumCJ0P0wT+AAJDBtATVUqEZoxRoROmoODvnZLXwAt048e97B7AQAAAAASUVORK5CYII=')]);
 
+        let referenceCards=null;
+        try {
+          const cardResponse=await originalHomeFetch(new URL('riyad-reference-cards.webp',document.baseURI).href,{cache:'no-cache'});
+          if(cardResponse.ok) referenceCards=await createImageBitmap(await cardResponse.blob());
+        } catch(error) { console.warn('Reference artwork unavailable',error); }
+        homeReferenceReady=!!referenceCards;
         for(let t=0;t<12;t++){
           // Keep original Flutter tap coordinates and existing three-column layout.
           const x=60+t%3*314,y=534+Math.floor(t/3)*199,w=276,h=174,cx=x+w/2;
+          if(referenceCards){
+            const xs=[18,482,943], ys=[17,200,381,561];
+            const xe=[432,896,1359], ye=[187,369,549,729];
+            const col=t%3,row=Math.floor(t/3);
+            const sw=xe[col]-xs[col],sh=ye[row]-ys[row];
+            ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+            ctx.beginPath();ctx.roundRect(x,y,w,h,22);ctx.clip();
+            ctx.drawImage(referenceCards,xs[col],ys[row],sw,sh,x,y,w,h);
+            ctx.restore();continue;
+          }
           const cream=ctx.createLinearGradient(x,y,x+w,y+h);
           cream.addColorStop(0,'#fffaf0');cream.addColorStop(.52,'#f7efdf');cream.addColorStop(1,'#eadac0');
           const gold=ctx.createLinearGradient(x,y,x,y+h);
@@ -309,6 +326,7 @@
           }
           label(names[t],cx,y+144,t===8?27:30,'#103e3c','700');
         }
+        if(referenceCards)referenceCards.close();
         rounded(34,1350,956,137,44,'#fffdf8');
         rounded(66,1365,240,107,45,'#00463f','#d9b765',2);
         path('M 155 1408 L 186 1382 217 1408 H 207 V 1430 H 193 V 1414 H 179 V 1430 H 165 V 1408 Z','#f7d477');
@@ -329,11 +347,11 @@
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
           try {
             homeArtworkPromise ||= (async function(){
-              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261209-fast-v1',document.baseURI).href;
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261209-reference-v2',document.baseURI).href;
               let cache;
-              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-v1'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-reference-v2'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
               const blob=await composeHomeArtwork();
-              if(cache) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
+              if(cache && homeReferenceReady) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
               return blob;
             })();
             return new Response(await homeArtworkPromise,{status:200,headers:{'Content-Type':'image/png'}});
