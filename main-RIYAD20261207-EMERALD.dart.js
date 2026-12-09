@@ -46889,14 +46889,15 @@ n=1536*o
 a1=r?Math.max(n,a1):n
 m=a1-n
 l=r&&m>0
-a2=l?m*0.30:0
-s=l?m*0.88:0
-k=A.b([0,190*o,520*o+a2,1320*o+s,a1],t.n)
+var gaps={2:0.10,4:0.16,6:0.18,8:0.18,10:0.18,12:0.20},extra=0,edges=[0];
+for(var ix=0;ix<B.hX.length-1;ix++){extra+=l?(gaps[ix]||0)*m:0;edges.push(B.hX[ix+1]*o+extra)}
+if(l)edges[edges.length-1]=a1;
+k=A.b(edges,t.n)
 j=new A.af5(l,a1,k)
 s=t.p
 a2=A.b([],s)
 if(!l)a2.push(A.P7(0,new A.Fs(this.a.SX(o),a0)))
-else for(i=this.a,h=0;h<4;h=f){g=k[h]
+else for(i=this.a,h=0;h<B.hX.length-1;h=f){g=k[h]
 f=h+1
 e=k[f]-g
 d=B.hX[h]
@@ -46947,7 +46948,7 @@ $S:402}
 A.af5.prototype={
 $1(a){var s,r,q,p,o,n,m=this
 if(!m.a)return a*m.b/1536
-for(s=0;s<4;s=r){r=s+1
+for(s=0;s<B.hX.length-1;s=r){r=s+1
 q=B.hX[r]
 if(a<=q){p=B.hX[s]
 o=m.c
@@ -101505,7 +101506,7 @@ B.OJ=new A.f(0,2)
 B.CQ=new A.dA(0.75,B.cT,B.nI,B.OJ,1.5)
 B.M_=s([B.CQ],t.sq)
 B.f8=s([B.cS,B.c6,B.fT,B.fU,B.jw],t.QP)
-B.hX=s([0,190,520,1320,1536],t.n)
+B.hX=s([0,202,451,470,510,534,708,733,907,932,1106,1131,1305,1350,1536],t.n)
 B.Kz=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
 B.LC=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
 B.KP=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
