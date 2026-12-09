@@ -299,7 +299,14 @@
             const sw=xe[col]-xs[col],sh=ye[row]-ys[row];
             ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
             ctx.beginPath();ctx.roundRect(x,y,w,h,22);ctx.clip();
-            ctx.drawImage(referenceCards,xs[col],ys[row],sw,sh,x,y,w,h);
+            // Keep artwork proportions: compress the empty side panels rather than the icon and label.
+            const middle=Math.min(sw-40, t===8?260:t===11?250:220);
+            const side=(sw-middle)/2;
+            const targetMiddle=Math.min(w-30,middle*h/sh);
+            const targetSide=(w-targetMiddle)/2;
+            ctx.drawImage(referenceCards,xs[col],ys[row],side,sh,x,y,targetSide,h);
+            ctx.drawImage(referenceCards,xs[col]+side,ys[row],middle,sh,x+targetSide,y,targetMiddle,h);
+            ctx.drawImage(referenceCards,xs[col]+side+middle,ys[row],side,sh,x+targetSide+targetMiddle,y,targetSide,h);
             ctx.restore();continue;
           }
           const cream=ctx.createLinearGradient(x,y,x+w,y+h);
@@ -347,9 +354,9 @@
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
           try {
             homeArtworkPromise ||= (async function(){
-              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261209-reference-v2',document.baseURI).href;
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261209-reference-v3',document.baseURI).href;
               let cache;
-              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-reference-v2'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-reference-v3'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
               const blob=await composeHomeArtwork();
               if(cache && homeReferenceReady) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
               return blob;
@@ -373,7 +380,7 @@
         frame.src=url.href;
       };
       const script = document.createElement('script');
-      script.src = 'flutter_bootstrap-RIYAD20261207-EMERALD.js?v=20261209-reader-mobile-v2';
+      script.src = 'flutter_bootstrap-RIYAD20261207-EMERALD.js?v=20261209-fullheight-v3';
       script.async = true;
       script.onerror = function() {
         document.getElementById('loading-text').textContent =
