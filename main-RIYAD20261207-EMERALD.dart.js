@@ -47422,7 +47422,7 @@ anW(){var s,r=this,q=r.d.f
 if(q.length===0||r.w<=0)return
 q=B.b.gaV(q).at
 q.toString
-s=B.f.aM(B.c.aG(q/r.w),0,603)+1
+var cols=r.riyadColumns||1;s=B.f.aM(B.c.aG(q/r.w)*cols,0,603)+1
 if(s!==r.r&&r.c!=null){r.a2(new A.ay4(r,s))
 $.bh.ab().a.lG("Int","mushaf_page",s)
 r.n4(s)}},
@@ -47523,7 +47523,7 @@ k=m.f
 if(k.length!==0&&n.w>0){j=n.w
 k=B.b.gaV(k).Q
 k.toString
-m.cZ(B.c.aM((i-1)*j,0,k))}n.n4(i)
+m.cZ(B.c.aM(Math.floor((i-1)/(n.riyadColumns||1))*j,0,k))}n.n4(i)
 case 1:return A.M(q,r)
 case 2:return A.L(o.at(-1),r)}})
 return A.N($async$qS,r)},
@@ -47597,23 +47597,23 @@ A.cc(this.b,!1).hd(s)
 return null},
 $S:0}
 A.ayb.prototype={
-$2(a,b){var s=null,r=$.bh.ab().f,q=r?B.l:B.k,p=this.a,o=t.p,n=A.cS(A.b([B.Zf,B.Zr,A.bt("Page "+p.r+" / 604",s,s,s,s,B.mk,s,s,s)],o),B.U,B.L,B.b2),m=A.eF(s,s,B.kZ,s,s,p.gapa(),s,s,"Find page"),l=p.r,k=A.eF(s,s,B.hN,s,s,l>1?new A.ay8(p):s,s,s,"Previous Qur'an page"),j=A.eF(s,s,B.f3,s,s,l<604?new A.ay9(p):s,s,s,"Next Qur'an page")
-return A.lL(A.my(A.b([m,k,j,A.eF(s,s,A.jT(r?B.kY:B.p4,s,s,s),s,s,$.bh.ab().gM5(),s,s,"Dark / light")],o),s,s,s,n),q,A.v1(new A.aya(p,r)),s,s)},
+$2(a,b){var s=null,r=$.bh.ab().f,q=r?B.l:B.k,p=this.a,o=t.p,n=A.cS(A.b([B.Zf,B.Zr,A.bt("Page "+(p.riyadColumns===2? (Math.floor((p.r-1)/2)*2+1)+"–"+(Math.floor((p.r-1)/2)*2+2):p.r)+" / 604",s,s,s,s,B.mk,s,s,s)],o),B.U,B.L,B.b2),m=A.eF(s,s,B.kZ,s,s,p.gapa(),s,s,"Find page"),l=p.r,k=A.eF(s,s,B.hN,s,s,l>1?new A.ay8(p):s,s,s,"Previous Qur'an page"),j=A.eF(s,s,B.f3,s,s,l<604?new A.ay9(p):s,s,s,"Next Qur'an page")
+var actions=A.b([m,k,j,A.eF(s,s,A.jT(r?B.kY:B.p4,s,s,s),s,s,$.bh.ab().gM5(),s,s,"Dark / light")],o);if(window.innerWidth>=900){var toggle=new A.ay8(p);toggle.$0=function(){p.riyadSingle=!p.riyadSingle;p.a2(new A.ay3())};actions.splice(0,0,A.eF(s,s,A.bt(p.riyadSingle?"2P":"1P",s,s,s,s,B.mk,s,s,s),s,s,toggle,s,s,p.riyadSingle?"Two pages":"Single page"))}return A.lL(A.my(actions,s,s,s,n),q,A.v1(new A.aya(p,r)),s,s)},
 $S:87}
 A.ay8.prototype={
 $0(){var s=this.a,r=s.at
-return s.qS((r==null?s.r:r)-1)},
+return s.qS(Math.max(1,(r==null?s.r:r)-(s.riyadColumns||1)))},
 $S:0}
 A.ay9.prototype={
 $0(){var s=this.a,r=s.at
-return s.qS((r==null?s.r:r)+1)},
+return s.qS(Math.min(604,(r==null?s.r:r)+(s.riyadColumns||1)))},
 $S:0}
 A.aya.prototype={
 $2(a,b){var s,r=null,q=b.d,p=this.a
-if(!p.y||p.w!==q){p.w=q
+var cols=b.b>=900&&!p.riyadSingle?2:1;var changed=p.riyadColumns!==cols;p.riyadColumns=cols;if(!p.y||p.w!==q||changed){p.w=q
 p.y=!0
 s=p.r
-$.a_.ok$.push(new A.ay5(p,s,q))}return A.eL(B.b6,A.b([A.P7(0,A.O_(q*1.1,p.d,new A.ay6(p,this.b),604,q,B.a1)),A.ed(0,new A.tH(p.x/50,new A.ay7(p),r),r,r,r,0,0,r)],t.p),B.x,B.aY)},
+$.a_.ok$.push(new A.ay5(p,s,q))}var builder=new A.ay6(p,this.b);builder.riyadColumns=cols;return A.eL(B.b6,A.b([A.P7(0,A.O_(q*1.1,p.d,builder,Math.ceil(604/cols),q,B.a1)),A.ed(0,new A.tH(p.x/50,new A.ay7(p),r),r,r,r,0,0,r)],t.p),B.x,B.aY)},
 $S:79}
 A.ay5.prototype={
 $1(a){var s,r=this.a
@@ -47621,11 +47621,10 @@ if(r.c==null||r.d.f.length===0)return
 r=r.d
 s=B.b.gaV(r.f).Q
 s.toString
-r.cZ(B.c.aM((this.b-1)*this.c,0,s))},
+r.cZ(B.c.aM(Math.floor((this.b-1)/(this.a.riyadColumns||1))*this.c,0,s))},
 $S:3}
 A.ay6.prototype={
-$2(a,b){var s=this.a,r=b+1,q=""+r,p=t.kK
-return new A.br(B.Hp,new A.od(new A.yX(r,this.b,r===s.r,s.z,new A.cM("quran-art-"+q,p)),new A.cM("quran-zoom-"+q,p)),null)},
+$2(a,b){var s=this.a,cols=this.riyadColumns||1,r=b*cols+1,p=t.kK,dark=this.b;function page(num){var q=""+num;return new A.br(B.Hp,new A.od(new A.yX(num,dark,num===s.r,s.z,new A.cM("quran-art-"+q,p)),new A.cM("quran-zoom-"+q,p)),null)}if(cols===1)return page(r);return A.hb(A.b([A.hx(page(r+1)),A.hx(page(r))],t.p),B.U,B.L,B.a4,0)},
 $S:59}
 A.ay7.prototype={
 $1(a){return this.a.HG(a*50)},
