@@ -46022,14 +46022,14 @@ A.Ux.prototype={
 WL(){var s,r,q,p="none",o=this.d
 if(o==null)return
 s=o.style
-r=this.a.d?"invert(1) hue-rotate(180deg)":p
+r=this.a.d?"invert(1)":p
 s.filter=r
 o.style.backgroundColor="#fff"
 r=o.style
 s=this.a
 q=s.c
 if(B.d.bO(q,"assets/quran_pages/")||B.d.bO(q,"assets/web_books/dua-4_nov22_page_")||B.d.bO(q,"assets/web_books/baith-1_nov22_page_"))s=p
-else s=s.d?"inset(0 1.1% 0 1.1%)":p
+else s=p
 r.clipPath=s},
 aD(a){var s,r,q=this
 q.aR(a)
@@ -46075,6 +46075,7 @@ return A.ee(1632+A.iJ(s,null))},
 $S:287}
 A.aA5.prototype={
 $0(){var s,r,q=this
+try{var history=JSON.parse(localStorage.getItem("riyad_recent")||"[]");history=[q.c.a,...history.filter(x=>x!==q.c.a)].slice(0,20);localStorage.setItem("riyad_recent",JSON.stringify(history))}catch(_){}
 if($.a12&&q.a){s=q.b
 r=(s==null?1:s)-1
 r=A.qc(new A.aA3(q.c.b==="quran"?B.px[B.f.d_(B.f.aM(r,0,113))]:B.pp[B.f.d_(B.f.aM(r,0,29))]),null,t.z)
@@ -46250,7 +46251,7 @@ A.aqq.prototype={
 $1(a){return $.bh.ab().a1I()},
 $S:9}
 A.aqp.prototype={
-$1(a){var s=null,r=this.a,q=A.cm(r.atu(a.a,38),38,38),p=A.bt(a.d,s,s,s,s,s,s,s,s)
+$1(a){var s=null,r=this.a,q=null,p=A.bt(a.d,s,s,s,s,s,s,s,s)
 return A.NZ(!1,s,s,s,!0,s,s,s,!0,s,q,s,s,s,s,new A.aqm(r,a),!1,s,s,s,s,A.bt(a.c,s,s,s,s,s,s,B.P,s),s,p,s,s)},
 $S:132}
 A.aqm.prototype={
@@ -46260,12 +46261,12 @@ A.cc(r,!1).dR()
 s.rT(this.b)},
 $S:0}
 A.aqE.prototype={
-$2(a,b){var s,r,q=null,p=A.aLz($.bh.ab().f),o=this.a.d===0?B.jK:($.bh.ab().f?B.l:B.hc),n=A.R(a).as0(B.mT,B.am,p,B.vW,o),m=this.a,l=m.abM(),k=m.d===0?q:A.my(A.b([A.Kf(),A.eF(q,q,B.p9,q,q,new A.aqA(m),q,q,"Go home")],t.p),q,q,q,B.Bo)
+$2(a,b){var s,r,q=null,p=A.aLz($.bh.ab().f),o=this.a.d===0?B.jK:($.bh.ab().f?B.l:B.hc),n=A.R(a).as0(B.mT,B.am,p,B.vW,o),m=this.a,l=m.abM(),k=m.d===0?q:A.my(A.b([A.Kf(),A.eF(q,q,B.p9,q,q,new A.aqA(m),q,q,"Go home")],t.p),q,q,q,m.d===2?A.bt("Recent",q,q,q,q,q,q,q,q):B.Bo)
 if(m.d===0)s=new A.d7(new A.aqB(m),q)
 else{s=$.bh.ab().c
 r=A.Z(s).i("aK<1>")
-s=A.Y(new A.aK(s,new A.aqC(),r),r.i("A.E"))
-s=A.ja(!0,m.aw1(s,"No bookmarks yet"),!1,B.a1,!0)}return new A.ji(n,A.lL(k,o,s,m.d===0?q:new A.Op(1,B.L0,new A.aqD(m),q),l),q)},
+var filter=new A.aqC();if(m.d===2){filter.$1=function(item){try{return JSON.parse(localStorage.getItem("riyad_recent")||"[]").includes(item.a)}catch(_){return false}}}s=A.Y(new A.aK(s,filter,r),r.i("A.E"))
+s=A.ja(!0,m.aw1(s,m.d===2?"No recent reading yet":"No bookmarks yet"),!1,B.a1,!0)}return new A.ji(n,A.lL(k,o,s,m.d===0?q:new A.Op(1,B.L0,new A.aqD(m),q),l),q)},
 $S:318}
 A.aqA.prototype={
 $0(){var s=this.a
@@ -46276,7 +46277,7 @@ $0(){return this.a.d=0},
 $S:0}
 A.aqB.prototype={
 $1(a){var s=this.a
-return new A.vG(s.gajz(),new A.aqy(a),s.gajE(),s.gajC(),null)},
+window.riyadRecentOpen=function(){s.a2(new A.aqw(s,2))};return new A.vG(s.gajz(),new A.aqy(a),s.gajE(),s.gajC(),null)},
 $S:319}
 A.aqy.prototype={
 $0(){return A.D8(this.a).a0z()},
@@ -46471,7 +46472,7 @@ s=q.style
 r=this.a.d?"#000000":"#ffffff"
 s.backgroundColor=r
 r=q.style
-s=this.a.d?"invert(1) hue-rotate(180deg)":"none"
+s=this.a.d?"invert(1)":"none"
 r.filter=s},
 aD(a){this.aR(a)
 if(a.d!==this.a.d)this.P2()},
@@ -46486,7 +46487,7 @@ a.style.width="100%"
 a.style.height="100%"
 a.style.display="block"
 s.P2()
-a.src=A.aD3().O("assets/"+s.a.c).k(0)+"#toolbar=0&navpanes=0&view=Fit"},
+a.src=A.aD3().O("assets/"+s.a.c).k(0)+"#page=1&toolbar=0&navpanes=0&view=Fit";if(s.a.c.endsWith("/hadhaad.pdf")){a.dataset.riyadHaddad="1";window.riyadHaddadAttach&&window.riyadHaddadAttach(a)}},
 $S:70}
 A.vB.prototype={
 G(a){return new A.BI(B.f.d_(B.f.aM(this.c,1,604)),null)}}
@@ -46552,6 +46553,7 @@ gpE(){var s=this.a.c.b
 return s==="quran"||s==="juz"},
 an(){var s,r=this
 r.aI()
+if(r.a.c.a==="ratib-haddad")r.Q=6;
 s=r.lT(r.ga9j())
 r.d!==$&&A.aJ()
 r.d=s
@@ -46621,7 +46623,7 @@ q=o.at-1
 p=B.f.aM(B.c.aG(s/r*q),0,q)
 if(p!==o.z)o.a2(new A.atN(o,p))},
 ak6(a){return new A.Ir(a,$.bh.ab().f,new A.cM("browser-pdf-"+a,t.kK))},
-uy(a){return this.ahE(a)},
+uy(a){if(this.a.c.a==="ratib-haddad"){var p=Math.max(1,Math.min(6,a));if(this.c!=null)this.a2(new A.atF(this,p));window.riyadHaddadGo&&window.riyadHaddadGo(p);return A.ds(null,t.H)}return this.ahE(a)},
 ahE(a){var s=0,r=A.O(t.H),q=this,p,o
 var $async$uy=A.P(function(b,c){if(b===1)return A.L(c,r)
 for(;;)switch(s){case 0:o=q.as=B.f.d_(B.f.aM(a,1,q.Q))
@@ -46672,7 +46674,7 @@ var $async$ux=A.P(function(b,c){if(b===1)return A.L(c,r)
 for(;;)switch(s){case 0:s=p.a.c.f.length!==0?3:4
 break
 case 3:o=p.Q
-if(o<1||!p.x.gBZ()){s=1
+if(o<1||(p.a.c.a!=="ratib-haddad"&&!p.x.gBZ())){s=1
 break}s=5
 return A.J(p.uy(B.f.d_(B.f.aM(p.z+1+a,1,o))),$async$ux)
 case 5:s=1
@@ -46883,7 +46885,7 @@ if(q>620)q=620
 if(!r&&a2){p=a1*1024/1536
 if(q>p)q=p}o=q/1024
 n=1536*o
-a1=r?a1:n
+a1=n
 m=a1-n
 l=r&&m>0
 a2=l?m*0.30:0
@@ -46921,13 +46923,13 @@ bannerBuilder.$2=function(context,index){
   if(index===1||index===2){
     var cream=new A.u(1,248/255,225/255,182/255,B.e),ink=new A.u(1,7/255,53/255,47/255,B.e);
     var titleStyle=A.f3(null,null,ink,null,null,null,null,null,null,null,null,43*o,null,null,null,null,null,!0,null,null,null,null,null,null,null,null);
-    var title=A.bt(index===1?"Make Every\nDhikr Count":"Continue Your\nDaily Reading",2,null,null,null,titleStyle,null,B.Q,null);
+    var title=A.bt(index===1?"Make Every\nDhikr Count":"Recent\nReading",2,null,null,null,titleStyle,null,B.Q,null);
     children.push(new A.j7(55*o,54*bannerScaleY,null,null,406*o,111*bannerScaleY,A.fX(B.G,title,B.u,cream,null,null,null,null,null,null),null));
   }
   var openCounter=new A.af3(context);
   openCounter.$0=function(){return A.cc(context,!1).fK(A.qc(new A.aqI(),null,t.z));};
-  if(index===2)openCounter.$0=function(){d.c.$1("quran");};
-  children.push(d.V0(openCounter,249,index===2?"Open Quran":"Open Counter",bannerLocal,o,904,0,0));
+  if(index===2)openCounter.$0=function(){if(window.riyadRecentOpen)window.riyadRecentOpen();};
+  children.push(d.V0(openCounter,249,index===2?"Recent reading":"Open Counter",bannerLocal,o,904,0,0));
   return new A.pd(null,B.x,new A.kh(B.b6,B.aY,B.x,children,null),null);
 };
 var bannerList=A.O_(null,null,bannerBuilder,3,bannerW,new A.al(0,0,0,0));
