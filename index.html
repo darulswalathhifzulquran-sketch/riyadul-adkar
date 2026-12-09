@@ -197,8 +197,8 @@
       let homeArtworkPromise;
       // Reference-inspired emerald and ivory home, with original Flutter routes.
       async function composeHomeArtwork(response) {
-        const original = await createImageBitmap(await response.clone().blob());
-        const sheetResponse = await originalHomeFetch(new URL('assets/assets/images/riyad_reference_icons_v2.webp?v=20261205',document.baseURI).href,{cache:'no-store'});
+        // Original artwork is retained as fallback; no need to decode it during composition.
+        const sheetResponse = await originalHomeFetch(new URL('assets/assets/images/riyad_reference_icons_v2.webp?v=20261205',document.baseURI).href);
         if(!sheetResponse.ok) throw Error('Icon artwork unavailable');
         const icons=await createImageBitmap(await sheetResponse.blob());
         if(icons.width!==640||icons.height!==320)throw Error('Unexpected icon sheet');
@@ -224,7 +224,7 @@
         path('M 483 53 Q 499 49 512 58 Q 525 49 541 53 M 512 58 V 70 M 479 66 Q 496 61 512 70 Q 528 61 545 66',null,'#f6ce76',3);
         try {
           const face=new FontFace('Riyad Arabic','url('+new URL('assets/assets/fonts/Amiri-Regular.ttf',document.baseURI).href+')');
-          await face.load();document.fonts.add(face);
+          await Promise.race([face.load().then(()=>document.fonts.add(face)),new Promise(resolve=>setTimeout(resolve,1500))]);
         } catch (_) {}
         ctx.direction='rtl';
         label('رِيَاضُ الْأَذْكَارِ',512,112,70,'#f9d47d','600','center','Riyad Arabic, Amiri, Noto Naskh Arabic, serif');
@@ -321,21 +321,26 @@
         for(let y=1388;y<=1414;y+=26)for(let x=849;x<=875;x+=26)rounded(x,y,19,19,4,null,ink,3);
         label('More',872,1450,26,ink,'600');
         label('By JAMIA IMAM NAVAVI (RA)',512,1510,30,'#f8df9a','700');
-        original.close();icons.close();
+        icons.close();
         return await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(Error('Canvas encoding failed')),'image/png'));
       }
       window.fetch = async function(input, init) {
         const url = new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,document.baseURI);
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
-          const response = await originalHomeFetch(input,init);
-          if (!response.ok) return response;
           try {
-            homeArtworkPromise ||= composeHomeArtwork(response);
+            homeArtworkPromise ||= (async function(){
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261209-fast-v1',document.baseURI).href;
+              let cache;
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-v1'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              const blob=await composeHomeArtwork();
+              if(cache) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
+              return blob;
+            })();
             return new Response(await homeArtworkPromise,{status:200,headers:{'Content-Type':'image/png'}});
           } catch(error) {
             homeArtworkPromise=undefined;
             console.warn('Home icon update unavailable; original artwork retained',error);
-            return response;
+            return originalHomeFetch(input,init);
           }
         }
         return originalHomeFetch(input,init);
