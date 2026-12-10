@@ -177,7 +177,7 @@
           if (requested.origin === catalogUrl.origin &&
               requested.pathname === catalogUrl.pathname) {
             const fresh = new URL(catalogUrl.href);
-            fresh.searchParams.set('v','20261202-original-books');
+            fresh.searchParams.set('v','20261211-original-books');
             return originalFetch(fresh.href, Object.assign({}, init, {cache:'no-store'}))
               .then(async function(response) {
                 if (!response.ok) return response;
@@ -234,6 +234,18 @@
         ctx.direction='ltr';
         label('R I Y A D U L   A D K A R',512,169,23,'#f9d47d','600');
         path('M 198 168 H 292 M 732 168 H 826',null,metal,3);
+        // Use the uploaded original calligraphy artwork, preserving its aspect ratio.
+        try {
+          const headerResponse=await originalHomeFetch(new URL('assets/assets/images/riyad_header.png?v=20261211',document.baseURI).href);
+          if(!headerResponse.ok) throw Error('Header artwork unavailable');
+          const header=await createImageBitmap(await headerResponse.blob());
+          // Trim only the screenshot's black strips; retain the original lettering.
+          const sy=header.height*23/423, sh=header.height*378/423;
+          const h=194,w=header.width*h/sh;
+          ctx.fillStyle=green;ctx.fillRect(170,0,684,202);
+          ctx.drawImage(header,0,sy,header.width,sh,512-w/2,4,w,h);
+          header.close();
+        } catch(error) { console.warn('Original header unavailable; retaining existing title',error); }
         rounded(850,102,82,68,16,deep,'#f7d07a',2);
         path('M 872 122 H 910 M 872 136 H 910 M 872 150 H 910',null,'#ffe5a1',4);
         // Warm, illustrated daily-Adkar hero. The reference photo is not embedded.
@@ -356,9 +368,9 @@
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
           try {
             homeArtworkPromise ||= (async function(){
-              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261209-reference-v3',document.baseURI).href;
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-original-header-v4',document.baseURI).href;
               let cache;
-              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-reference-v3'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-original-header-v4'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
               const blob=await composeHomeArtwork();
               if(cache && homeReferenceReady) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
               return blob;
