@@ -1132,7 +1132,7 @@
       "ar": "مولد شرف الأنام",
       "en": "",
       "pages": [],
-      "pdfAsset": "assets/books/sharafal_anam_moulid_light.pdf"
+      "pdfAsset": "assets/books/sharafal_anam.pdf"
     },
     {
       "id": "mankoos-mawlid",
@@ -1215,7 +1215,8 @@
       "title": "An-Ni'matul Kubra Moulid",
       "ar": "النعمة الكبرى",
       "en": "",
-      "pages": []
+      "pages": [],
+      "pdfAsset": "assets/books/nimathul_kubra.pdf"
     },
     {
       "id": "mala-1",
