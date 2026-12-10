@@ -46486,7 +46486,7 @@ a.style.width="100%"
 a.style.height="100%"
 a.style.display="block"
 s.P2()
-a.src=A.aD3().O("assets/"+s.a.c).k(0)+"#page=1&toolbar=0&navpanes=0&view=Fit";if(s.a.c.endsWith("/hadhaad.pdf")){a.dataset.riyadHaddad="1";window.riyadHaddadAttach&&window.riyadHaddadAttach(a)}},
+if(window.riyadPdfAttach){window.riyadPdfAttach(a,s.a.c);}else{a.src=A.aD3().O("assets/"+s.a.c).k(0)+"#page=1&toolbar=0&navpanes=0&view=Fit";}},
 $S:70}
 A.vB.prototype={
 G(a){return new A.BI(B.f.d_(B.f.aM(this.c,1,604)),null)}}
@@ -46552,12 +46552,13 @@ gpE(){var s=this.a.c.b
 return s==="quran"||s==="juz"},
 an(){var s,r=this
 r.aI()
-if(r.a.c.a==="ratib-haddad")r.Q=6;
+if(r.a.c.f.length!==0&&window.riyadPdfListen){r.Q=0;r.riyadPdfKey=r.a.c.f;r.riyadPdfCallback=function(count,page){if(r.c!=null&&(r.Q!==count||r.z!==page-1)){r.Q=count;r.a2(new A.atF(r,page));}};window.riyadPdfListen(r.riyadPdfKey,r.riyadPdfCallback);}
 s=r.lT(r.ga9j())
 r.d!==$&&A.aJ()
 r.d=s
 r.w.V(r.gUm())},
 l(){var s=this,r=s.d
+if(s.riyadPdfKey&&window.riyadPdfUnlisten)window.riyadPdfUnlisten(s.riyadPdfKey,s.riyadPdfCallback);
 r===$&&A.a()
 r.l()
 r=s.w
@@ -46578,7 +46579,7 @@ i.e=a
 s=B.c.aM((a.a-h.a)/1e6,0,0.05)
 r=i.f*20*s
 if(r<=0)return
-if(i.a.c.f.length!==0){h=i.x
+if(i.a.c.f.length!==0){if(window.riyadPdfStep){if(window.riyadPdfStep(i.a.c.f,r))i.zm(0);return;}h=i.x
 if(!h.gBZ())return
 q=h.a
 p=q.gj_().a
@@ -46622,7 +46623,7 @@ q=o.at-1
 p=B.f.aM(B.c.aG(s/r*q),0,q)
 if(p!==o.z)o.a2(new A.atN(o,p))},
 ak6(a){return new A.Ir(a,$.bh.ab().f,new A.cM("browser-pdf-"+a,t.kK))},
-uy(a){if(this.a.c.a==="ratib-haddad"){var p=Math.max(1,Math.min(6,a));if(this.c!=null)this.a2(new A.atF(this,p));window.riyadHaddadGo&&window.riyadHaddadGo(p);return A.ds(null,t.H)}return this.ahE(a)},
+uy(a){if(this.a.c.f.length!==0&&window.riyadPdfGo){if(this.Q<1)return A.ds(null,t.H);var p=Math.max(1,Math.min(this.Q,a));window.riyadPdfGo(this.a.c.f,p);return A.ds(null,t.H);}return this.ahE(a)},
 ahE(a){var s=0,r=A.O(t.H),q=this,p,o
 var $async$uy=A.P(function(b,c){if(b===1)return A.L(c,r)
 for(;;)switch(s){case 0:o=q.as=B.f.d_(B.f.aM(a,1,q.Q))
@@ -46673,7 +46674,7 @@ var $async$ux=A.P(function(b,c){if(b===1)return A.L(c,r)
 for(;;)switch(s){case 0:s=p.a.c.f.length!==0?3:4
 break
 case 3:o=p.Q
-if(o<1||(p.a.c.a!=="ratib-haddad"&&!p.x.gBZ())){s=1
+if(o<1||(!window.riyadPdfGo&&!p.x.gBZ())){s=1
 break}s=5
 return A.J(p.uy(B.f.d_(B.f.aM(p.z+1+a,1,o))),$async$ux)
 case 5:s=1
@@ -46700,7 +46701,7 @@ this.r.Xo(a,B.cb,B.dQ)},
 ajN(a,b){return A.v1(new A.atK(this,a,b))},
 alP(a,b){return A.v1(new A.atM(this,a,b))},
 G(a){var s=this.a.c
-if(s.a==="mawlid-nimatul-kubra")s.f="assets/books/nimathul_kubra.pdf";if(s.a==="mawlid-sharafal-anam")s.f="assets/books/sharafal_anam.pdf";if(s.f.length!==0&&s.a!=="ratib-haddad"&&s.a!=="swalath-4"&&s.a!=="mawlid-nimatul-kubra"&&s.a!=="mawlid-sharafal-anam")return new A.EV(s,null)
+if(s.a==="mawlid-nimatul-kubra")s.f="assets/books/nimathul_kubra.pdf";if(s.a==="mawlid-sharafal-anam")s.f="assets/books/sharafal_anam.pdf";if(s.f.length!==0&&s.a!=="ratib-haddad"&&s.a!=="swalath-4"&&s.a!=="mawlid-nimatul-kubra"&&s.a!=="mawlid-sharafal-anam"&&(B.O1.h(0,s.a)||0)>0)return new A.EV(s,null)
 return new A.f_(new A.au_(this,s),null,$.bh.ab(),null)}}
 A.atO.prototype={
 $0(){},
