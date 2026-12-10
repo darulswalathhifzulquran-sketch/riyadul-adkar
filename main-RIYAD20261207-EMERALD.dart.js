@@ -8906,7 +8906,7 @@ q.d=o.$2(p,"\u0631\u0627\u062a\u064a\u0628")}}},
 aLK(a){var s
 B.b.e0(a,new A.azz())
 s=new A.azA(a)
-s.$4("mawlid-ajmeer","mawlid","Ajmeer Mawlid","\u0645\u0648\u0644\u062f \u0623\u062c\u0645\u064a\u0631")
+s.$4("mawlid-ajmeer","mawlid","Ajmeer Moulid","\u0645\u0648\u0644\u062f \u0623\u062c\u0645\u064a\u0631")
 s.$4("ratib-muhyiddeen","ratib","Muhyiddeen Ratib","\u0645\u062d\u064a\u064a \u0627\u0644\u062f\u064a\u0646 \u0631\u0627\u062a\u064a\u0628")
 s.$4("ratib-rifai","ratib","Rifai Ratib","\u0627\u0644\u0631\u0641\u0627\u0639\u064a \u0631\u0627\u062a\u064a\u0628")},
 mz:function mz(a,b,c,d,e,f,g,h,i){var _=this
@@ -46700,7 +46700,7 @@ this.r.Xo(a,B.cb,B.dQ)},
 ajN(a,b){return A.v1(new A.atK(this,a,b))},
 alP(a,b){return A.v1(new A.atM(this,a,b))},
 G(a){var s=this.a.c
-if(s.f.length!==0&&s.a!=="ratib-haddad"&&s.a!=="swalath-4")return new A.EV(s,null)
+if(s.a==="mawlid-nimatul-kubra")s.f="assets/books/nimathul_kubra.pdf";if(s.a==="mawlid-sharafal-anam")s.f="assets/books/sharafal_anam.pdf";if(s.f.length!==0&&s.a!=="ratib-haddad"&&s.a!=="swalath-4"&&s.a!=="mawlid-nimatul-kubra"&&s.a!=="mawlid-sharafal-anam")return new A.EV(s,null)
 return new A.f_(new A.au_(this,s),null,$.bh.ab(),null)}}
 A.atO.prototype={
 $0(){},
