@@ -321,16 +321,20 @@
             const col=t%3,row=Math.floor(t/3);
             const sw=xe[col]-xs[col],sh=ye[row]-ys[row];
             ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-            ctx.beginPath();ctx.roundRect(x,y,w,h,22);ctx.clip();
+            ctx.beginPath();ctx.roundRect(x,y,w,132,22);ctx.clip();
             // Keep artwork proportions: compress the empty side panels rather than the icon and label.
             const middle=Math.min(sw-40, t===8?260:t===11?250:220);
             const side=(sw-middle)/2;
-            const targetMiddle=Math.min(w-30,middle*h/sh);
+            const cardH=132, sourceH=Math.round(sh*.76);
+            const targetMiddle=Math.min(w-30,middle*cardH/sourceH);
             const targetSide=(w-targetMiddle)/2;
-            ctx.drawImage(referenceCards,xs[col],ys[row],side,sh,x,y,targetSide,h);
-            ctx.drawImage(referenceCards,xs[col]+side,ys[row],middle,sh,x+targetSide,y,targetMiddle,h);
-            ctx.drawImage(referenceCards,xs[col]+side+middle,ys[row],side,sh,x+targetSide+targetMiddle,y,targetSide,h);
-            ctx.restore();continue;
+            ctx.drawImage(referenceCards,xs[col],ys[row],side,sourceH,x,y,targetSide,cardH);
+            ctx.drawImage(referenceCards,xs[col]+side,ys[row],middle,sourceH,x+targetSide,y,targetMiddle,cardH);
+            ctx.drawImage(referenceCards,xs[col]+side+middle,ys[row],side,sourceH,x+targetSide+targetMiddle,y,targetSide,cardH);
+            ctx.restore();
+            rounded(x,y,w,132,22,null,'#d9b765',2);
+            label(names[t],cx,y+157,t===8?26:29,'#ffe4a2','700');
+            continue;
           }
           const cream=ctx.createLinearGradient(x,y,x+w,y+h);
           cream.addColorStop(0,'#fffaf0');cream.addColorStop(.52,'#f7efdf');cream.addColorStop(1,'#eadac0');
@@ -377,9 +381,9 @@
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
           try {
             homeArtworkPromise ||= (async function(){
-              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-integrated-header-v5',document.baseURI).href;
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-folder-labels-v6',document.baseURI).href;
               let cache;
-              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-integrated-header-v5'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-folder-labels-v6'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
               const blob=await composeHomeArtwork();
               if(cache && homeReferenceReady) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
               return blob;
