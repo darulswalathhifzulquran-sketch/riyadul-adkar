@@ -326,13 +326,14 @@
             cc.drawImage(referenceCards,xs[col],ys[row],sw,sh,0,0,sw,sh);
             // Replace only the printed caption strip with matching blank paper
             // sampled from the left and right of the same card.
-            const top=Math.round(sh*.75), bottom=Math.round(sh*.90);
+            // Remove only dark caption ink in the bottom text zone.
+            const top=Math.round(sh*.70), bottom=Math.round(sh*.95);
             const band=cc.getImageData(0,top,sw,bottom-top);
             const pixels=band.data;
             for(let yy=0;yy<bottom-top;yy++){
-              const l=(yy*sw+Math.round(sw*.15))*4,r=(yy*sw+Math.round(sw*.85))*4;
-              for(let xx=Math.round(sw*.18);xx<Math.round(sw*.82);xx++){
-                const k=(yy*sw+xx)*4,f=(xx-sw*.15)/(sw*.70);
+              const l=(yy*sw+Math.round(sw*.14))*4,r=(yy*sw+Math.round(sw*.86))*4;
+              for(let xx=Math.round(sw*.17);xx<Math.round(sw*.83);xx++){
+                const k=(yy*sw+xx)*4,f=(xx-sw*.14)/(sw*.72);
                 for(let ch=0;ch<3;ch++)pixels[k+ch]=Math.round(pixels[l+ch]*(1-f)+pixels[r+ch]*f);
               }
             }
@@ -345,7 +346,10 @@
             ctx.drawImage(clean,side,0,middle,sh,x+targetSide,y,targetMiddle,h);
             ctx.drawImage(clean,side+middle,0,side,sh,x+targetSide+targetMiddle,y,targetSide,h);
             ctx.restore();
-            label(names[t],cx,y+h+12,t===8?21:23,'#ffe4a2','700');
+            // Flutter stretches the artwork's inter-row strip on tall phones.
+            // Paint the caption inside the card's final strip instead of
+            // the stretched gap, with the original readable proportions.
+            label(names[t],cx,y+h-20,t===8?26:29,'#103e3c','700');
             continue;
           }
           const cream=ctx.createLinearGradient(x,y,x+w,y+h);
@@ -370,7 +374,10 @@
           }else{
             ctx.save();ctx.translate(cx,y+59);ctx.beginPath();ctx.arc(-10,-9,34,0,Math.PI*2);ctx.strokeStyle='#aa864a';ctx.lineWidth=9;ctx.stroke();path('M 15 16 L 45 46',null,'#16443d',13);ctx.restore();
           }
-          label(names[t],cx,y+h+12,t===8?21:23,'#ffe4a2','700');
+          // Flutter stretches the artwork's inter-row strip on tall phones.
+            // Paint the caption inside the card's final strip instead of
+            // the stretched gap, with the original readable proportions.
+            label(names[t],cx,y+h-20,t===8?26:29,'#103e3c','700');
         }
         if(referenceCards)referenceCards.close();
         rounded(34,1350,956,137,44,'#fffdf8');
@@ -393,9 +400,9 @@
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
           try {
             homeArtworkPromise ||= (async function(){
-              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-folder-labels-v7',document.baseURI).href;
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-folder-labels-safe-v8',document.baseURI).href;
               let cache;
-              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-folder-labels-v7'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-folder-labels-safe-v8'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
               const blob=await composeHomeArtwork();
               if(cache && homeReferenceReady) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
               return blob;
