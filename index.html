@@ -340,7 +340,7 @@
             ctx.drawImage(clean,side,0,middle,ch,x+targetSide,y,targetMiddle,cardH);
             ctx.drawImage(clean,side+middle,0,side,ch,x+targetSide+targetMiddle,y,targetSide,cardH);
             ctx.restore();
-            label(names[t],cx,y+156,t===8?25:29,'#ffe4a2','700');
+            label(names[t],cx,y+156,t===8?34:40,'#ffe4a2','700');
             continue;
           }
           const cream=ctx.createLinearGradient(x,y,x+w,y+h);
@@ -368,21 +368,21 @@
           // Flutter stretches the artwork's inter-row strip on tall phones.
             // Paint the caption inside the card's final strip instead of
             // the stretched gap, with the original readable proportions.
-            label(names[t],cx,y+h-20,t===8?26:29,'#103e3c','700');
+            label(names[t],cx,y+h-20,t===8?34:40,'#103e3c','700');
         }
         if(referenceCards)referenceCards.close();
         rounded(34,1350,956,137,44,'#fffdf8');
         rounded(66,1365,240,107,45,'#00463f','#d9b765',2);
         path('M 155 1408 L 186 1382 217 1408 H 207 V 1430 H 193 V 1414 H 179 V 1430 H 165 V 1408 Z','#f7d477');
-        label('Home',186,1448,26,'#f9d67c','700');
+        label('Home',186,1448,35,'#f9d67c','700');
         for(const x of [318,540,754])path('M '+x+' 1374 V 1462',null,'#d8d1c5',1.5);
         path('M 400 1387 H 454 Q 437 1398 454 1409 H 400 Q 384 1398 400 1387 Z M 400 1412 H 454 Q 437 1423 454 1434 H 400 Q 384 1423 400 1412 Z',null,ink,3);
-        label('Library',428,1450,26,ink,'600');
+        label('Library',428,1450,35,ink,'600');
         path('M 619 1393 Q 650 1378 681 1393 Q 693 1415 662 1428 L 641 1428 622 1440 625 1424 Q 604 1415 619 1393 Z',null,'#9a9f95',3);
-        label('Recent',647,1448,26,ink,'600');
+        label('Recent',647,1448,35,ink,'600');
         for(let y=1388;y<=1414;y+=26)for(let x=849;x<=875;x+=26)rounded(x,y,19,19,4,null,ink,3);
-        label('More',872,1450,26,ink,'600');
-        label('By JAMIA IMAM NAVAVI (RA)',512,1510,30,'#f8df9a','700');
+        label('More',872,1450,35,ink,'600');
+        label('By JAMIA IMAM NAVAVI (RA)',512,1510,37,'#f8df9a','700');
         icons.close();
         return await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(Error('Canvas encoding failed')),'image/png'));
       }
@@ -391,9 +391,9 @@
         if (url.origin===location.origin && url.pathname.endsWith('/assets/assets/images/aurad_reference_home.png')) {
           try {
             homeArtworkPromise ||= (async function(){
-              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-reference-layout-v9',document.baseURI).href;
+              const key = new URL('assets/assets/images/aurad_reference_home.png?artwork=20261211-reference-layout-v10',document.baseURI).href;
               let cache;
-              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-reference-layout-v9'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
+              try { if ('caches' in window) { cache=await caches.open('riyad-home-artwork-reference-layout-v10'); const hit=await cache.match(key); if(hit) return await hit.blob(); } } catch (_) {}
               const blob=await composeHomeArtwork();
               if(cache && homeReferenceReady) { try { await cache.put(key,new Response(blob,{headers:{'Content-Type':'image/png'}})); } catch (_) {} }
               return blob;
