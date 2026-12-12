@@ -10,7 +10,243 @@ body.reading{background:#f4f2ed;color:#102b33}body.reading.dark{background:#000;
 body.dark .tile,body.dark .art,body.dark .grid{background:#000!important;box-shadow:none}.tile{background:transparent!important;box-shadow:none!important}.dark .menu{background:#111}.dark header{background:#000}header .clean-logo{width:min(65vw,290px);height:90px;object-fit:contain}body.dark nav button:not(.active){background:transparent}
 body.home-view main{min-height:calc(100dvh - 106px);display:flex;flex-direction:column;padding-bottom:84px}body.home-view .grid{flex:1;align-content:space-evenly}body.home-view footer{margin:10px 0 0}body.home-view footer p{margin:4px 0} @media(max-width:700px){body.home-view .grid{gap:12px;grid-auto-rows:minmax(55px,1fr);align-items:center}.tile .art{max-height:105px}.hero{padding:17px;margin-bottom:10px}.hero h1{font-size:25px}}
 body.reading{overflow:hidden}body.reading main{height:100dvh;display:flex;flex-direction:column;padding:0;overflow:hidden}.readbar{flex:none;flex-wrap:nowrap;min-height:54px;gap:5px;padding:5px 8px}.readbar button{min-width:32px;flex-shrink:0}.readtitle{min-width:0;overflow:hidden}.readtitle strong,.readtitle small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reader-viewport{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding-right:22px;scrollbar-width:none}.reader-viewport::-webkit-scrollbar{display:none}.reader{display:block;width:100%;min-height:100%;padding:0 5px}.reader .page-sheet{display:flex;align-items:center;justify-content:center;min-height:var(--page-height,calc(100dvh - 54px));width:100%;padding:5px 0;gap:8px}.reader .page-sheet canvas,.reader .page-sheet img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--page-height,100dvh) - 10px);object-fit:contain;flex-shrink:1}.reader .page-sheet .mushaf-host{width:min(100%,760px);height:calc(var(--page-height,100dvh) - 10px);touch-action:pan-y!important}.reader .page-sheet .mushaf-host canvas{width:100%;height:100%;max-height:none}.reader .page-sheet.spread .mushaf-host{width:calc(50% - 4px)}.dark .reader .page-sheet>canvas,.dark .reader .page-sheet>img{filter:none}.speed-rail{position:fixed;right:3px;top:62px;bottom:8px;width:19px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8cdaef}.speed-rail button{border:0;background:transparent!important;padding:0;line-height:16px;font-size:14px}.speed-rail input{appearance:none;writing-mode:vertical-lr;direction:ltr;width:18px;flex:1;min-height:0;margin:0;accent-color:#8cdaef;background:transparent;cursor:pointer}.speed-rail input::-webkit-slider-runnable-track{width:3px;background:#617177;border-radius:3px}.speed-rail input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#8cdaef;margin-left:-6px}.speed-rail input::-moz-range-track{width:3px;background:#617177}.speed-rail input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#8cdaef}.speed-rail output{font-size:9px}.dark .reader-viewport{background:#000}
-body.home-view main{min-height:0;display:block;padding-bottom:84px}body.home-view .grid{align-content:start;grid-auto-rows:auto;gap:14px 9px}.tile .art{max-height:none;aspect-ratio:414/142;margin:0}.tile span.card-label{display:block;font-size:clamp(14px,2vw,19px);margin-top:5px;color:#ffe4a2}.tile{padding:0!important}.tile canvas{width:100%;height:100%}body.home-view footer{margin:16px 0}.hero.carousel-hero{position:relative;overflow:hidden;min-height:110px;aspect-ratio:3.5;max-height:230px;padding:0;display:flex;align-items:center;background:#f5e6c9}.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.hero-copy{position:relative;z-index:1;width:50%;padding:12px 15px;color:#073b34}.hero-copy small{font-size:9px;letter-spacing:2px}.hero-copy h1{font-size:clamp(20px,3.4vw,36px);line-height:1.05;margin:5px 0}.hero-copy button{background:#00443d;color:#fff3cc;border:0;border-radius:24px;padding:5px 14px;font-size:12px}.hero-dots{display:flex;justify-content:center;gap:6px;margin:-3px 0 10px}.hero-dots button{width:7px;height:7px;border:0;padding:0;border-radius:50%;background:#ae9467}.hero-dots button.active{background:#ffe4a2} @media(max-width:700px){body.home-view .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 8px}.hero.carousel-hero{aspect-ratio:3.2}.hero-copy{padding:8px 12px}.hero-copy h1{font-size:20px}.hero-copy small{font-size:7px}.hero-copy button{font-size:11px;padding:4px 11px}}.pdf-page-wrap{position:relative;display:inline-block;max-width:100%;max-height:calc(var(--page-height,100dvh) - 10px);flex-shrink:1;container-type:size;container-type:normal}.pdf-page-wrap canvas{display:block}.pdf-text-layer{position:absolute;inset:0;overflow:hidden;container-type:size;touch-action:pan-y}.pdf-text-layer span{position:absolute;color:transparent;white-space:nowrap;cursor:text;line-height:1;user-select:text}.pdf-text-layer span.picked,.pdf-text-layer span::selection{background:rgba(205,161,71,.38)}.reader .mushaf-host{position:relative;overflow:hidden}.reader .mushaf-host img{max-height:100%;max-width:100%}.copy-line{position:absolute;z-index:3;bottom:8px;left:50%;transform:translateX(-50%);background:#163f40!important;color:#fff!important;font-size:12px;white-space:nowrap}.pdf-text-layer span.picked{background:rgba(205,161,71,.38)}.tile .art{aspect-ratio:302/147;max-height:none}.tile .art img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}.tile .card-label{font-size:clamp(15px,2.2vw,22px);font-weight:700;color:#ffe4a2}.grid{gap:18px 14px!important}@media(max-width:700px){.grid{gap:16px 9px!important}}</style></head><body><header><button id="theme" aria-label="Toggle dark mode">◐</button><img src="assets/assets/images/riyad_header.png" alt="رياض الأذكار — Riyadul Adkar"><button id="menuBtn" aria-label="Menu">⋮</button></header><div id="menu" class="menu" hidden></div><main id="main"><p>Opening library…</p></main><nav id="nav"></nav><script src="riyad-ayah-reader.js?v=2"></script><script type="module">
+body.home-view main{min-height:0;display:block;padding-bottom:84px}body.home-view .grid{align-content:start;grid-auto-rows:auto;gap:14px 9px}.tile .art{max-height:none;aspect-ratio:414/142;margin:0}.tile span.card-label{display:block;font-size:clamp(14px,2vw,19px);margin-top:5px;color:#ffe4a2}.tile{padding:0!important}.tile canvas{width:100%;height:100%}body.home-view footer{margin:16px 0}.hero.carousel-hero{position:relative;overflow:hidden;min-height:110px;aspect-ratio:3.5;max-height:230px;padding:0;display:flex;align-items:center;background:#f5e6c9}.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.hero-copy{position:relative;z-index:1;width:50%;padding:12px 15px;color:#073b34}.hero-copy small{font-size:9px;letter-spacing:2px}.hero-copy h1{font-size:clamp(20px,3.4vw,36px);line-height:1.05;margin:5px 0}.hero-copy button{background:#00443d;color:#fff3cc;border:0;border-radius:24px;padding:5px 14px;font-size:12px}.hero-dots{display:flex;justify-content:center;gap:6px;margin:-3px 0 10px}.hero-dots button{width:7px;height:7px;border:0;padding:0;border-radius:50%;background:#ae9467}.hero-dots button.active{background:#ffe4a2} @media(max-width:700px){body.home-view .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 8px}.hero.carousel-hero{aspect-ratio:3.2}.hero-copy{padding:8px 12px}.hero-copy h1{font-size:20px}.hero-copy small{font-size:7px}.hero-copy button{font-size:11px;padding:4px 11px}}.pdf-page-wrap{position:relative;display:inline-block;max-width:100%;max-height:calc(var(--page-height,100dvh) - 10px);flex-shrink:1;container-type:size;container-type:normal}.pdf-page-wrap canvas{display:block}.pdf-text-layer{position:absolute;inset:0;overflow:hidden;container-type:size;touch-action:pan-y}.pdf-text-layer span{position:absolute;color:transparent;white-space:nowrap;cursor:text;line-height:1;user-select:text}.pdf-text-layer span.picked,.pdf-text-layer span::selection{background:rgba(205,161,71,.38)}.reader .mushaf-host{position:relative;overflow:hidden}.reader .mushaf-host img{max-height:100%;max-width:100%}.copy-line{position:absolute;z-index:3;bottom:8px;left:50%;transform:translateX(-50%);background:#163f40!important;color:#fff!important;font-size:12px;white-space:nowrap}.pdf-text-layer span.picked{background:rgba(205,161,71,.38)}.tile .art{aspect-ratio:302/147;max-height:none}.tile .art img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}.tile .card-label{font-size:clamp(15px,2.2vw,22px);font-weight:700;color:#ffe4a2}.grid{gap:18px 14px!important}@media(max-width:700px){.grid{gap:16px 9px!important}}body.reading .reader-viewport.quran-view{padding-right:18px}body.reading .quran-view .reader{padding:0}body.reading .quran-view .page-sheet{padding:0;align-items:center;justify-content:center;overflow:hidden}body.reading .quran-view .page-sheet .mushaf-host{width:min(100%,calc(var(--page-height,100dvh)*.71));height:var(--page-height,100dvh);flex:0 1 auto}body.reading .quran-view .page-sheet.spread .mushaf-host{width:min(50%,calc(var(--page-height,100dvh)*.71))}body.reading .quran-view .mushaf-host canvas{max-width:none;max-height:none;object-fit:contain} @media(max-width:700px){body.reading .quran-view .page-sheet .mushaf-host{width:100%;height:var(--page-height,100dvh)}body.reading .reader-viewport.quran-view{padding-right:15px}}</style></head><body><header><button id="theme" aria-label="Toggle dark mode">◐</button><img src="assets/assets/images/riyad_header.png" alt="رياض الأذكار — Riyadul Adkar"><button id="menuBtn" aria-label="Menu">⋮</button></header><div id="menu" class="menu" hidden></div><main id="main"><p>Opening library…</p></main><nav id="nav"></nav><script>/* Original Mushaf reader. The original JPEG is the only visible Quran source.
+   Selection is an independent overlay; fail closed on uncertain marker geometry. */
+(function(){
+"use strict";
+const W=1225,H=1750,ROOT=new URL("assets/assets/",document.baseURI);
+let catalogPromise, lastNavigation=0;
+function catalog(){
+  if(!catalogPromise)catalogPromise=fetch(new URL("data/quran_lines.json",ROOT)).then(r=>{
+    if(!r.ok)throw Error("Quran page index unavailable");return r.json()
+  }).then(lines=>{
+    if(!Array.isArray(lines)||lines.length!==604)throw Error("Invalid Quran page index");
+    let surah=0,previous=0,total=0;
+    const pages=lines.map(page=>{
+      const nums=page.join(" ").match(/[٠-٩]+/g)||[];
+      return nums.map(n=>{
+        const ayah=Number(n.replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)));
+        if(ayah===1){surah++;previous=0}
+        if(!surah||ayah!==previous+1)throw Error("Quran ayah order mismatch");
+        previous=ayah;total++;return {surah,ayah,id:surah+":"+ayah};
+      });
+    });
+    if(total!==6236||surah!==114||previous!==6)throw Error("Incomplete Quran page index");
+    return pages;
+  }).catch(e=>{catalogPromise=null;throw e});
+  return catalogPromise;
+}
+const mint=(d,i)=>d[i+1]>d[i]+12&&d[i+1]>d[i+2]+9&&d[i+1]>140&&d[i]>90&&d[i+2]>90;
+const ink=(d,i)=>Math.max(d[i],d[i+1],d[i+2])<150;
+function sourceGeometry(n,d){
+  if(n<=2)return {special:true,crop:[268,392,690,968],left:350,right:875,top:636,bottom:1117,center:675,pitch:68.2,rows:7};
+  const choices=[{left:129,right:947,crop:[65,78,945,1582]},{left:277,right:1096,crop:[214,78,945,1582]}];
+  const matches=choices.filter(g=>{
+    let good=0,count=0;
+    for(let y=230;y<1510;y+=20)for(const x of [g.left-25,g.right+25]){
+      count++;if(mint(d,(y*W+x)*4))good++;
+    }
+    return good/count>.8;
+  });
+  if(matches.length!==1)return null;
+  return Object.assign(matches[0],{special:false,top:220,bottom:1533,center:280,pitch:86.1,rows:15});
+}
+function findMarkers(d,g){
+  // Work at half resolution. Only disconnected, marker-shaped green components
+  // inside the printed text panel qualify; decorative bands and frames do not.
+  const x0=g.left,y0=g.top,sw=Math.floor((g.right-x0)/2),sh=Math.floor((g.bottom-y0)/2);
+  const mask=new Uint8Array(sw*sh),queue=new Int32Array(sw*sh),markers=[];
+  for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)
+    if(mint(d,((y0+y*2)*W+x0+x*2)*4))mask[y*sw+x]=1;
+  for(let i=0;i<mask.length;i++){
+    if(!mask[i])continue;
+    let head=0,tail=1,minx=sw,maxx=0,miny=sh,maxy=0;
+    queue[0]=i;mask[i]=0;
+    while(head<tail){
+      const p=queue[head++],x=p%sw,y=(p/sw)|0;
+      minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);
+      if(x>0&&mask[p-1]){mask[p-1]=0;queue[tail++]=p-1}
+      if(x+1<sw&&mask[p+1]){mask[p+1]=0;queue[tail++]=p+1}
+      if(y>0&&mask[p-sw]){mask[p-sw]=0;queue[tail++]=p-sw}
+      if(y+1<sh&&mask[p+sw]){mask[p+sw]=0;queue[tail++]=p+sw}
+    }
+    const width=(maxx-minx+1)*2,height=(maxy-miny+1)*2,area=tail*4;
+    if(width<(g.special?22:26)||width>68||height<28||height>76||area<430||area>3000||area/(width*height)<.38)continue;
+    const marker={x:x0+minx*2,right:x0+(maxx+1)*2,y:y0+miny*2,bottom:y0+(maxy+1)*2};
+    const cy=(marker.y+marker.bottom)/2;
+    marker.row=Math.round((cy-g.center)/g.pitch);
+    if(marker.row<0||marker.row>=g.rows||Math.abs(cy-g.center-marker.row*g.pitch)>22)throw Error("Unexpected marker line");
+    markers.push(marker);
+  }
+  return markers.sort((a,b)=>a.row-b.row||b.x-a.x);
+}
+function rowsFor(d,g,markers,entries,n){
+  const rows=[];
+  for(let row=0;row<g.rows;row++){
+    const center=g.center+row*g.pitch;
+    const top=Math.max(g.top,Math.round(center-g.pitch*.59)),bottom=Math.min(g.bottom,Math.round(center+g.pitch*.41));
+    let left=g.right,right=g.left,green=0,samples=0;
+    for(let x=g.left;x<g.right;x+=2){
+      let black=0;
+      for(let y=top;y<bottom;y+=2){
+        const i=(y*W+x)*4;
+        if(ink(d,i))black++;
+        if(!g.special){samples++;if(mint(d,i))green++}
+      }
+      if(black>=2){left=Math.min(left,x);right=Math.max(right,x+2)}
+    }
+    const ms=markers.filter(m=>m.row===row);
+    for(const m of ms){left=Math.min(left,m.x);right=Math.max(right,m.right)}
+    rows.push({row,top,bottom,left:Math.max(g.left,left-4),right:Math.min(g.right,right+4),markers:ms,heading:!g.special&&green/samples>.24,skip:false});
+  }
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i];
+    if(row.heading){
+      if(row.markers.length)throw Error("Marker inside surah heading");
+      row.skip=true;
+      const next=rows[i+1],following=markers.find(m=>m.row>i);
+      const verse=following&&entries[markers.indexOf(following)];
+      // The only surah without the opening basmala is al-Tawbah.
+      if(verse&&verse.ayah===1&&verse.surah!==9){
+        if(!next||next.markers.length)throw Error("Unexpected opening line");
+        next.skip=true;
+      }
+    }
+  }
+  if(n===2)rows[0].skip=true; // Original unnumbered basmala.
+  return rows;
+}
+function makeMap(d,g,entries,n){
+  if(!g||!entries||!entries.length)throw Error("No verified page marker index");
+  const markers=findMarkers(d,g);
+  if(markers.length!==entries.length)throw Error("Marker count differs from page index");
+  const rows=rowsFor(d,g,markers,entries,n),regions=new Map();
+  let index=0;
+  function add(id,x1,x2,row){
+    if(!id||x2-x1<5)return;
+    const rect={x:x1,y:row.top,w:x2-x1,h:row.bottom-row.top};
+    if(!regions.has(id))regions.set(id,[]);
+    regions.get(id).push(rect);
+  }
+  for(const row of rows){
+    if(row.skip)continue;
+    if(row.right<=row.left)continue;
+    let cursor=row.right;
+    for(const m of row.markers){
+      const entry=entries[index++];
+      if(!entry||m.x>=cursor||m.x<row.left-2||m.right>row.right+2)throw Error("Invalid ayah boundary");
+      add(entry.id,m.x-2,cursor,row);
+      cursor=m.x-2;
+    }
+    // The portion left of a marker is the beginning of the following ayah.
+    // Never assign an unindexed trailing portion to the preceding ayah.
+    if(entries[index])add(entries[index].id,row.left,cursor,row);
+  }
+  if(index!==entries.length||regions.size!==entries.length)throw Error("Incomplete selection regions");
+  return regions;
+}
+function css(el,props){Object.assign(el.style,props);return el}
+function canvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function notify(host,message){
+  let el=host.querySelector("[data-mushaf-status]");
+  if(!el){el=document.createElement("div");el.dataset.mushafStatus="1";el.setAttribute("role","status");host.appendChild(el);
+    css(el,{position:"absolute",bottom:"12px",left:"50%",transform:"translateX(-50%)",background:"#003b38",color:"#fff4d5",padding:"7px 12px",borderRadius:"8px",font:"12px system-ui",maxWidth:"90%",textAlign:"center",pointerEvents:"none",zIndex:"5"});
+  }
+  el.textContent=message;clearTimeout(el._hide);el._hide=setTimeout(()=>el.remove(),2200);
+}
+window.riyadMountMushafPage=function(host,n,dark,navigate){
+  if(!host||host.dataset.mushafMounted)return;
+  host.dataset.mushafMounted="1";
+  host.setAttribute("role","region");host.setAttribute("aria-label","Original Quran page "+n);host.tabIndex=0;
+  css(host,{position:"relative",display:"block",width:"100%",height:"100%",overflow:"hidden",background:dark?"#000":"#fff",touchAction:"pan-y",userSelect:"none",outline:"none"});
+  const base=canvas(1,1),overlay=canvas(1,1);
+  for(const c of [base,overlay])css(c,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"contain",display:"block",pointerEvents:"none"});
+  if(dark)base.style.filter="invert(1) hue-rotate(180deg)";
+  host.append(base,overlay);
+  let crop=[0,0,W,H],regions=null,selected=null,ready=false,failed=false,down=null,lastTap=null;
+  function drawHighlight(){
+    const ctx=overlay.getContext("2d");ctx.clearRect(0,0,overlay.width,overlay.height);
+    if(!selected||!regions)return;
+    ctx.fillStyle=dark?"rgba(255,213,105,.25)":"rgba(224,175,49,.25)";
+    for(const r of regions.get(selected)||[])ctx.fillRect(r.x-crop[0],r.y-crop[1],r.w,r.h);
+  }
+  function toSource(clientX,clientY){
+    const b=host.getBoundingClientRect(),scale=Math.min(b.width/crop[2],b.height/crop[3]);
+    if(!(scale>0))return null;
+    const x=(clientX-b.left-(b.width-crop[2]*scale)/2)/scale;
+    const y=(clientY-b.top-(b.height-crop[3]*scale)/2)/scale;
+    if(x<0||y<0||x>crop[2]||y>crop[3])return null;
+    return {x:x+crop[0],y:y+crop[1]};
+  }
+  function selectAt(x,y){
+    if(!ready){notify(host,"Opening original Mushaf…");return}
+    if(!regions){notify(host,failed?"Ayah position could not be verified on this page":"Checking ayah positions…");return}
+    const p=toSource(x,y);if(!p)return;
+    let hit=null;
+    for(const [id,rects] of regions)if(rects.some(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)){hit=id;break}
+    selected=hit===selected?null:hit;drawHighlight();
+  }
+  function move(delta){
+    const now=performance.now();
+    if(now-lastNavigation<450)return;lastNavigation=now;
+    if(typeof navigate==="function")navigate(delta);
+  }
+  host.addEventListener("dblclick",e=>{e.preventDefault();e.stopPropagation();selectAt(e.clientX,e.clientY)});
+  host.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse")return;
+    down={x:e.clientX,y:e.clientY,t:performance.now()};
+    try{host.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  host.addEventListener("pointercancel",()=>{down=null;lastTap=null});
+  host.addEventListener("pointerup",e=>{
+    if(e.pointerType==="mouse"||!down)return;
+    e.preventDefault();e.stopPropagation();
+    const dx=e.clientX-down.x,dy=e.clientY-down.y,now=performance.now();down=null;
+    if(Math.max(Math.abs(dx),Math.abs(dy))>45){
+      lastTap=null;if(Math.abs(dx)>Math.abs(dy)*1.3)move(dx>0?1:-1);return;
+    }
+    if(Math.max(Math.abs(dx),Math.abs(dy))>15){lastTap=null;return}
+    if(lastTap&&now-lastTap.t<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<28){
+      lastTap=null;selectAt(e.clientX,e.clientY);
+    }else lastTap={x:e.clientX,y:e.clientY,t:now};
+  });
+  // Native wheel scrolling remains available in the continuous reader.
+  host.addEventListener("keydown",e=>{if(["ArrowDown","ArrowLeft","ArrowUp","ArrowRight"].includes(e.key)){e.preventDefault();e.stopPropagation();move(e.key==="ArrowDown"||e.key==="ArrowLeft"?1:-1)}});
+  const img=new Image();
+  img.decoding="async";
+  img.onload=async()=>{
+    try{
+      // Normalize only the coordinate system. The artwork is never re-typeset.
+      const source=canvas(W,H),cx=source.getContext("2d",{willReadFrequently:true});
+      cx.drawImage(img,0,0,W,H);
+      const d=cx.getImageData(0,0,W,H).data,ratio=img.naturalWidth/img.naturalHeight;
+      const g=Math.abs(ratio-W/H)<.015?sourceGeometry(n,d):null;
+      // Display crop is independent of verified ayah geometry.
+      // Keep the complete central frame, headers and page number; exclude outer marginal Hizb marks.
+      if(n<=2){crop=[268,392,690,968];}
+      else{
+        const candidates=[{x:65,left:104,right:972},{x:214,left:252,right:1121}];
+        for(const c of candidates){let score=0;for(let y=240;y<1500;y+=12)for(const edge of [c.left,c.right])for(let dx=-5;dx<=5;dx+=5){if(mint(d,(y*W+edge+dx)*4))score++}c.score=score}
+        candidates.sort((a,b)=>b.score-a.score);
+        const best=candidates[0];
+        crop=g?g.crop:(best.score>70&&best.score>candidates[1].score*1.15?[best.x,78,945,1582]:[0,0,W,H]);
+      }
+      base.width=overlay.width=crop[2];base.height=overlay.height=crop[3];
+      base.getContext("2d").drawImage(source,...crop,0,0,crop[2],crop[3]);
+      ready=true;
+      try{const pages=await catalog();regions=makeMap(d,g,pages[n-1],n)}
+      catch(e){failed=true;console.warn("Mushaf selection disabled for page "+n,e)}
+    }catch(e){
+      // Even if pixel access fails, display the unmodified source image.
+      failed=true;ready=true;const original=document.createElement("img");original.src=img.src;
+      css(original,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"contain",filter:dark?"invert(1) hue-rotate(180deg)":"none",pointerEvents:"none"});
+      base.replaceWith(original);console.warn("Original Mushaf crop unavailable",e);
+    }
+  };
+  img.onerror=()=>notify(host,"Original page unavailable. Use the page arrows to retry.");
+  img.src=new URL("quran_pages/page_"+String(n).padStart(4,"0")+".jpg",ROOT).href;
+};
+})();</script><script type="module">
 const $=id=>document.getElementById(id), root=$('main'), storage='riyad-v2-', get=(k,d)=>{try{return JSON.parse(localStorage.getItem(storage+k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(storage+k,JSON.stringify(v))}catch{}};
 const cards=[['Quran','quran'],['Dikr','dhikr'],['Swalath','swalath'],['Dua','dua'],['Moulid','mawlid'],['Malappatt','mala'],['Baith','baith'],['Raatheeb','ratib'],['Majlisunoor','majlisunnoor'],['Other','maashara'],['Search','search'],['Counter','counter']];
 let data={items:[],categories:[]}, tab='Home', current=null, session=0,timer=null,pdf=null,page=1,zoom=1,mode='',dark=get('dark',false);
@@ -43,7 +279,7 @@ async function open(i){
  const viewport=el('div',null,'reader-viewport'),reader=el('div',null,'reader');viewport.append(reader);
  const back=btn('←',()=>i.category==='majlisunnoor'?show('Home'):category(i.category,true));back.setAttribute('aria-label','Back');tools.append(back,title);root.append(tools,viewport);
  let count=0,first=1,doc=null,spread=false,observer=null,generation=0,active=1,speed=0,last=0,carry=0,manualUntil=0,raf=0;
- const isQ=i.category==='quran';let sheets=[];
+ const isQ=i.category==='quran';if(isQ)viewport.classList.add('quran-view');let sheets=[];
  const alive=()=>token===session;
  function size(){reader.style.setProperty('--page-height',viewport.clientHeight+'px')}
  function stop(){cancelAnimationFrame(raf);observer?.disconnect()}
