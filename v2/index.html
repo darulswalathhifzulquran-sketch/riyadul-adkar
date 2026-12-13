@@ -309,7 +309,7 @@ window.riyadMountMushafPage=function(host,n,dark,navigate,searchAyah=null){
   img.onerror=()=>notify(host,"Original page unavailable. Use the page arrows to retry.");
   img.src=new URL("quran_pages/page_"+String(n).padStart(4,"0")+".jpg",ROOT).href;
 };
-})();</script><script type="module">
+})();</script><script>window.addEventListener('error',function(e){var m=document.getElementById('main');if(m&&m.textContent.trim()==='Opening library…')m.textContent='Startup error: '+(e.message||'Unknown error');});</script><script type="module">
 const $=id=>document.getElementById(id), root=$('main'), storage='riyad-v2-', get=(k,d)=>{try{return JSON.parse(localStorage.getItem(storage+k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(storage+k,JSON.stringify(v))}catch{}};
 const cards=[['Quran','quran'],['Dikr','dhikr'],['Swalath','swalath'],['Dua','dua'],['Moulid','mawlid'],['Malappatt','mala'],['Baith','baith'],['Raatheeb','ratib'],['Majlisunoor','majlisunnoor'],['Other','maashara'],['Search','search'],['Counter','counter']];
 let data={items:[],categories:[]}, tab='Home', current=null, session=0,timer=null,pdf=null,page=1,zoom=1,mode='',dark=get('dark',false);
@@ -388,5 +388,9 @@ if(textMode){const content=await pg.getTextContent().catch(()=>({items:[]}));con
  let resizeTimer;const resize=new ResizeObserver(()=>{if(!alive()){resize.disconnect();return}clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(alive()&&Math.abs((parseFloat(reader.style.getPropertyValue('--page-height'))||0)-viewport.clientHeight)>2)build(active)},120)});resize.observe(viewport);
  }catch(e){if(alive())reader.replaceChildren(el('p','Unable to open document: '+e.message));rail.remove();stop()}
 }
-try{const response=await fetch('assets/assets/data/library.json',{cache:'no-cache'});if(!response.ok)throw Error('Catalog unavailable');data=await response.json();for(const item of hadithCollection){if(!data.items.some(x=>x.id===item.id))data.items.push(item)}show('Home');setTimeout(()=>{qIndex().catch(()=>{});pdfEngine().catch(()=>{})},300)}catch(e){root.replaceChildren(el('p',e.message),btn('Retry',()=>location.reload()))}
+try{show('Home')}catch(e){root.replaceChildren(el('p','Home error: '+e.message),btn('Retry',()=>location.reload()))}
+let catalogReady=false;async function loadCatalog(){const response=await fetch('assets/assets/data/library.json',{cache:'default',signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Catalog unavailable ('+response.status+')');const loaded=await response.json();if(!Array.isArray(loaded.items))throw Error('Invalid catalog');data=loaded;for(const item of hadithCollection){if(!data.items.some(x=>x.id===item.id))data.items.push(item)}catalogReady=true}
+let catalogLoad=loadCatalog().catch(e=>{console.error(e);return false});
+const originalCategory=category;category=async function(id){if(id==='search'||id==='counter')return originalCategory(id);if(!catalogReady){await catalogLoad;if(!catalogReady){root.replaceChildren(el('p','Library could not load. Please retry.'),btn('Retry',()=>{catalogLoad=loadCatalog().catch(console.error);show('Home')}),btn('Home',()=>show('Home')));return}}return originalCategory(id)};
+
 </script></body></html>
