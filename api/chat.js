@@ -1,0 +1,14 @@
+const origin='https://darulswalathhifzulquran-sketch.github.io';
+const buckets=new Map();
+module.exports=async function(req,res){
+res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Cache-Control','no-store');
+if(req.method==='OPTIONS')return res.status(204).end();
+if(req.method!=='POST')return res.status(405).json({error:'POST required'});
+if(req.headers.origin!==origin)return res.status(403).json({error:'Origin not allowed'});
+const key=process.env.GEMINI_API_KEY;if(!key)return res.status(503).json({error:'Gemini key not configured'});
+let body=req.body;try{if(typeof body==='string')body=JSON.parse(body)}catch{return res.status(400).json({error:'Invalid JSON'})}
+const question=body?.question;if(typeof question!=='string'||!question.trim()||question.length>1500)return res.status(400).json({error:'Invalid question'});
+const ip=String(req.headers['x-forwarded-for']||'unknown').split(',')[0],now=Date.now();for(const [k,v] of buckets)if(now-v.start>60000)buckets.delete(k);const b=buckets.get(ip)||{start:now,count:0};if(b.count>=4||buckets.size>10000)return res.status(429).json({error:'Please try again later'});b.count++;buckets.set(ip,b);
+const history=Array.isArray(body.history)?body.history.slice(-6).filter(x=>x&&['user','model'].includes(x.role)&&typeof x.text==='string').map(x=>({role:x.role,parts:[{text:x.text.slice(0,1500)}]})):[];
+try{const model=process.env.GEMINI_MODEL||'gemini-3.1-flash-lite';const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(20000),body:JSON.stringify({systemInstruction:{parts:[{text:'You are RIYAD AI, a multilingual assistant. Understand Malayalam, Manglish, Arabic and English. Reply in the user language, default Malayalam. Answer accurately, distinguish uncertainty, never invent Quran verses, hadith, citations or scholarly approval. For religious rulings recommend verification by qualified scholars. Do not claim access to app files or actions. Avoid requesting sensitive information.'}]},contents:[...history,{role:'user',parts:[{text:question}]}],generationConfig:{maxOutputTokens:900}})});if(!r.ok)return res.status(r.status===429?429:502).json({error:r.status===429?'Free quota reached':'Gemini unavailable ('+r.status+')'});const d=await r.json();const answer=d.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('');if(!answer)return res.status(502).json({error:'No answer returned'});return res.status(200).json({answer})}catch{return res.status(502).json({error:'AI service unavailable'})}
+};
