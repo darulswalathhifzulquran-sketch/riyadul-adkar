@@ -697,6 +697,7 @@ async function open(i){if(i.arabicText)return openHadith(i);
  let count=0,first=1,doc=null,spread=false,observer=null,generation=0,active=1,speed=0,last=0,carry=0,manualUntil=0,raf=0;
  const isQ=i.category==='quran';if(isQ)viewport.classList.add('quran-view');let sheets=[];let textMode=false;let verseIndex=[],startVerse=null;viewport.classList.toggle('text-mode',textMode);
  const alive=()=>token===session;
+ 
  const wideReader=()=>matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches&&!/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  function compactQuran(){return isQ&&!textMode&&!spread&&!wideReader()} function size(){reader.style.setProperty('--page-height',viewport.clientHeight+'px');reader.dataset.viewportWidth=viewport.clientWidth;viewport.classList.toggle('compact-quran',compactQuran()&&speed>0);viewport.classList.toggle('single-quran',compactQuran()&&speed===0)}
  function stop(){cancelAnimationFrame(raf);observer?.disconnect()}
